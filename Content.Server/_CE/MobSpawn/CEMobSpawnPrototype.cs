@@ -1,4 +1,5 @@
 using Content.Shared._CE.EntityEffect;
+using Content.Shared.EntityTable.EntitySelectors;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
@@ -20,8 +21,11 @@ public sealed partial class CEMobSpawnPrototype : IPrototype, IInheritingPrototy
     [AbstractDataField]
     public bool Abstract { get; private set; }
 
+    /// <summary>
+    /// Rolled separately for every member of the pack, so one pack can mix different mobs.
+    /// </summary>
     [DataField(required: true)]
-    public EntProtoId Entity;
+    public EntityTableSelector Table = default!;
 
     /// <summary>
     /// How often the director picks this entry relative to the others.

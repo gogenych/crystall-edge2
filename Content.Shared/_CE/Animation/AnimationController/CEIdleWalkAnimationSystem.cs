@@ -108,8 +108,8 @@ public sealed partial class CEIdleWalkAnimationSystem : EntitySystem
         if (!TryComp<CEMovementStateComponent>(ent, out var movementComp) || !movementComp.IsMoving)
             return;
 
-        // A dragged or pushed corpse doesn't walk.
-        if (_mobState.IsDead(ent))
+        // A dragged or pushed corpse doesn't walk, nor does a mob that is down in crit.
+        if (!_mobState.IsAlive(ent))
             return;
 
         if (ent.Comp.Animation is { } anim)

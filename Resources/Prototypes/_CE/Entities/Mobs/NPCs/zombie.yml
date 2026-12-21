@@ -1,0 +1,289 @@
+- type: entity
+  parent:
+  - CEMobSimple
+  - CEMobCombat
+  - StripableInventoryBase
+  - CEMobGOAPBase
+  id: CEMobZombie
+  abstract: true
+  name: zombie
+  description: A reanimated rotting body of a dead man wanting to devour the living.
+  categories: [ ForkFiltered ]
+  components:
+  - type: NpcFactionMember
+    factions:
+    - CEMonsters
+  # The body sprite and clothing displacement maps come from the male/female children below.
+  # The directional body parts use the original humanoid draw order. Clothing layers retain their draw order.
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: torso
+    - state: head
+    - state: r_arm
+    - state: l_arm
+    - state: r_leg
+    - state: l_leg
+    - state: l_foot
+    - state: r_foot
+    - map: [ "pants" ]
+    - map: [ "shoes" ]
+    - map: [ "shirt" ]
+    - state: l_hand
+    - state: r_hand
+    - map: [ "gloves" ]
+    - map: [ "ears" ]
+    - map: [ "outerClothing" ]
+    - map: [ "cloak" ]
+    - map: [ "belt" ]
+    - map: [ "belt2" ]
+    - map: [ "neck" ]
+    - map: [ "back" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+    - map: [ "pocket1" ]
+    - map: [ "pocket2" ]
+  - type: Inventory
+    templateId: CEHuman
+  - type: Hands
+    startingHands:
+      hand_right:
+        location: Right
+      hand_left:
+        location: Left
+  - type: ComplexInteraction
+  # Gets up from a knockdown with a stand-up delay, like a player, instead of instantly.
+  - type: Crawler
+    standTime: 2
+  - type: RotationVisuals
+    defaultRotation: 90
+    horizontalRotation: 90
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Critical
+    - Dead
+  # Drops at 60 but keeps twitching: it has to be finished off up to 120.
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      60: Critical
+      120: Dead
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damage:
+      types:
+        Blunt: -2
+        Slash: -2
+        Piercing: -2
+        Heat: -2
+  - type: SlowOnDamage
+    speedModifierThresholds: {}
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 0.5
+    baseSprintSpeed: 1
+  - type: Stamina
+    baseCritThreshold: 1000
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 130
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Tag
+    tags:
+    - FootstepSound
+  - type: MovementAlwaysTouching
+  # Claws like a carcat, instead of the body's fists.
+  - type: CEWeapon
+    range: 0.5
+    hitSound:
+      collection: AlienClaw
+    effectSlots:
+      OnHit:
+      - !type:WeaponArcAttack
+        arcWidth: 40
+        effects:
+        - !type:Damage
+          damage:
+            types:
+              Slash: 6
+    animations:
+      Primary:
+      - anim: ClawAttack1
+      - anim: ClawAttack2
+      - anim: ClawAttack3
+  - type: CESkillStorage
+  - type: CEMurkDissolvingStatus
+    dissolved: 0.60
+    overlayEnabled: false
+    soundEnabled: false
+    shaderEnabled: false
+  - type: ReplacementAccent
+    accent: CEZombie
+  - type: Speech
+    speechVerb: CEZombie
+  - type: CEBarkSpeech
+    barkSpeech: CEZombie
+  - type: SpamEmitSound
+    minInterval: 10
+    maxInterval: 30
+    sound:
+      collection: ZombieScreams
+      params:
+        variation: 0.125
+  - type: SoundWhileAlive
+  - type: Vocal
+    emoteSounds: CEZombie
+  - type: CESpawnAnimation
+    animation: SkeletonRiseFromGround
+  - type: CERandomEquipment
+    slots:
+      mask: !type:GroupSelector
+        prob: 0.1
+        children:
+        - id: CEClothingMaskNeckerchief
+        - id: CEClothingMaskRedNeckerchief
+        - id: CEClothingMaskGreenNeckerchief
+      shirt: !type:GroupSelector
+        prob: 0.1
+        children:
+        - id: CEClothingShirtBlack
+        - id: CEClothingShirtGray
+        - id: CEClothingShirtWarriorGarb
+      pants: !type:GroupSelector
+        prob: 0.1
+        children:
+        - id: CEClothingPantsBrown
+        - id: CEClothingPantsHunter
+        - id: CEClothingPantsLoincloth
+      shoes: !type:GroupSelector
+        prob: 0.1
+        children:
+        - id: CEClothingShoesSandals
+      cloak: !type:GroupSelector
+        prob: 0.1
+        children:
+        - id: CEClothingCloakCapeBarbarian
+        - id: CEClothingCloakCapeFur
+        - id: CEClothingCloakCoatFur
+      back: !type:GroupSelector
+        prob: 0.1
+        children:
+        - id: CEClothingBackBackpack
+        - id: CEClothingBackSatchel
+    storage:
+      back: !type:GroupSelector
+        rolls: !type:RangeNumberSelector
+          range: 1, 3
+        children:
+        - id: CECoinCopper5
+          weight: 4
+        - id: CELantern
+        - id: CERope
+  # Dissolves into bone dust like the skeletons rise from the ground, leaving only what it wore.
+  - type: CEDestructionEffect
+    effects:
+    - !type:Undress
+      effectTarget: User
+      distance: 0.5
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEDustTileEffect
+      - CEDustEffect
+      - CESkeletonBoneVFX1
+      - CESkeletonBoneVFX2
+      - CESkeletonBoneVFX3
+      - CESkeletonBoneVFX4
+    - !type:PlaySound
+      positional: true
+      sound:
+        collection: CEBoneCrack
+        params:
+          volume: -6
+          variation: 0.1
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  # Behaves like a rat: walks up to the nearest enemy, bites, retreats to rest when tired.
+  - type: CEGOAP
+    behaviors:
+    - MeleeAttacker
+    - Explorer
+
+# No humanoid profile, so the unsexed `displacements` map is the one that applies.
+- type: entity
+  parent: CEMobZombie
+  id: CEMobZombieMale
+  suffix: Male
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Zombie/parts.rsi
+  - type: Inventory
+    displacements:
+      neck:
+        sizeMaps:
+          32:
+            sprite: _CE/Mobs/Species/Human/displacement.rsi
+            state: male_neck
+          48:
+            sprite: _CE/Mobs/Species/Human/displacement48.rsi
+            state: male_neck
+
+- type: entity
+  parent: CEMobZombie
+  id: CEMobZombieFemale
+  suffix: Female
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Zombie/female_parts.rsi
+  - type: Inventory
+    displacements:
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _CE/Mobs/Species/Human/displacement.rsi
+            state: female_cloak
+      cloak:
+        sizeMaps:
+          32:
+            sprite: _CE/Mobs/Species/Human/displacement.rsi
+            state: female_cloak
+      gloves:
+        sizeMaps:
+          32:
+            sprite: _CE/Mobs/Species/Human/displacement.rsi
+            state: female_cloak
+      pants:
+        sizeMaps:
+          32:
+            sprite: _CE/Mobs/Species/Human/displacement.rsi
+            state: female_pants
+      shirt:
+        sizeMaps:
+          32:
+            sprite: _CE/Mobs/Species/Human/displacement.rsi
+            state: female_shirt
+      neck:
+        sizeMaps:
+          32:
+            sprite: _CE/Mobs/Species/Human/displacement.rsi
+            state: female_neck
+          48:
+            sprite: _CE/Mobs/Species/Human/displacement48.rsi
+            state: female_neck

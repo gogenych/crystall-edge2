@@ -1,12 +1,16 @@
 - type: mobSpawn
   id: ShadowEater
-  entity: CEMobShadowEater
+  table: !type:GroupSelector
+    children:
+    - id: CEMobShadowEater
   weight: 0.5
   maxPack: 5
 
 - type: mobSpawn
   id: Myconid
-  entity: CEMobMyconid
+  table: !type:GroupSelector
+    children:
+    - id: CEMobMyconid
   maxPack: 3
   awareChance: 0
   conditions:
@@ -18,7 +22,9 @@
 - type: mobSpawn
   id: MyconidLumishroom
   parent: Myconid
-  entity: CEMobMyconidLumishroom
+  table: !type:GroupSelector
+    children:
+    - id: CEMobMyconidLumishroom
   weight: 0.25
   maxPack: 1
   cost: 0.5
@@ -31,7 +37,9 @@
 
 - type: mobSpawn
   id: Flem
-  entity: CEMobFlem
+  table: !type:GroupSelector
+    children:
+    - id: CEMobFlem
   weight: 1
   maxPack: 6
   awareChance: 0
@@ -43,7 +51,9 @@
 
 - type: mobSpawn
   id: ChromiumSlime
-  entity: CEMobSlimeChromium
+  table: !type:GroupSelector
+    children:
+    - id: CEMobSlimeChromium
   weight: 1
   maxPack: 4
   awareChance: 0.5
@@ -56,7 +66,9 @@
 - type: mobSpawn
   id: ChromiumSlimeBig
   parent: ChromiumSlime
-  entity: CEMobSlimeChromiumBig
+  table: !type:GroupSelector
+    children:
+    - id: CEMobSlimeChromiumBig
   weight: 0.25
   cost: 2
   maxPack: 1
@@ -75,35 +87,46 @@
 - type: mobSpawn
   id: OreCrabGold
   parent: OreCreatureBase
-  entity: CEMobOreCrabGold
+  table: !type:GroupSelector
+    children:
+    - id: CEMobOreCrabGold
   weight: 0.5
   minPack: 2
   maxPack: 4
 
 - type: mobSpawn
-  id: OreSpiderBase
+  id: OreSpider
   parent: OreCreatureBase
-  abstract: true
-  weight: 0.5
+  table: !type:GroupSelector
+    children:
+    - id: CEMobOreSpiderCoal
+    - id: CEMobOreSpiderGold
+  weight: 1
   cost: 2
   maxPack: 1
 
 - type: mobSpawn
-  id: OreSpiderCoal
-  parent: OreSpiderBase
-  entity: CEMobOreSpiderCoal
-
-- type: mobSpawn
-  id: OreSpiderGold
-  parent: OreSpiderBase
-  entity: CEMobOreSpiderGold
-
-- type: mobSpawn
   id: Skeleton
-  entity: CEMobSkeletonWarrior
+  table: !type:GroupSelector
+    children:
+    - id: CEMobSkeletonWarrior
   weight: 0.3
   cost: 1.5
   maxPack: 2
+  awareChance: 0.7
+  conditions:
+  - !type:IsNight
+
+- type: mobSpawn
+  id: Zombie
+  table: !type:GroupSelector
+    children:
+    - id: CEMobZombieMale
+    - id: CEMobZombieFemale
+  weight: 0.3
+  cost: 4
+  minPack: 3
+  maxPack: 5
   awareChance: 0.7
   conditions:
   - !type:IsNight

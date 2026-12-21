@@ -36,11 +36,11 @@
           spawns:
           - ShadowEater
           - OreCrabGold
-          - OreSpiderCoal
-          - OreSpiderGold
+          - OreSpider
           - Myconid
           - MyconidLumishroom
           - Skeleton
+          - Zombie
         - type: CEStationLootDistribution
         - type: CEStationWeather
           nodes:

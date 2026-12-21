@@ -8,6 +8,7 @@ using Content.Shared._CE.MobSpawn;
 using Content.Shared._CE.Murk;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
+using Content.Shared.EntityTable;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Maps;
 using Content.Shared.Mobs.Systems;
@@ -25,6 +26,7 @@ namespace Content.Server._CE.MobSpawn;
 public sealed partial class CEMobSpawnSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private EntityTableSystem _entityTable = default!;
     [Dependency] private CESharedMurkSystem _murk = default!;
     [Dependency] private CESharedZLevelsSystem _zLevels = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -114,7 +116,14 @@ public sealed partial class CEMobSpawnSystem : EntitySystem
         EntityCoordinates coords,
         List<EntityUid> known)
     {
-        var mob = Spawn(spawn.Entity, coords);
+        foreach (var id in _entityTable.GetSpawns(spawn.Table, _random))
+        {
+            SetupMob(station, Spawn(id, coords), known);
+        }
+    }
+
+    private void SetupMob(CEStationMobSpawnComponent station, EntityUid mob, List<EntityUid> known)
+    {
         EnsureComp<CESpawnedMobComponent>(mob).LastPlayerNearby = _timing.CurTime;
 
         if (!TryComp<CEGOAPComponent>(mob, out var goap))

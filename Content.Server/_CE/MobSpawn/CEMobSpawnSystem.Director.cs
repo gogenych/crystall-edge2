@@ -57,6 +57,10 @@ public sealed partial class CEMobSpawnSystem
 
     private void UpdateDirector(Entity<CEStationMobSpawnComponent> station)
     {
+        var spawnRate = _cfg.GetCVar(CCVars.CEMobSpawnRate);
+        if (spawnRate <= 0f)
+            return;
+
         var waiting = GetStationPlayers(station);
         if (waiting.Count == 0)
             return;
@@ -76,8 +80,8 @@ public sealed partial class CEMobSpawnSystem
             if (free <= 0)
                 continue;
 
-            // A group gets packs more often: both the pause and the wait after it shrink.
-            var rate = 1f + station.Comp.ExtraPlayerRate * extra;
+            // A group gets packs more often: both the pause and the wait after it shrink. The cvar scales the same way.
+            var rate = (1f + station.Comp.ExtraPlayerRate * extra) * spawnRate;
             var chance = station.Comp.UpdateInterval / station.Comp.MeanWait * rate;
             if (_random.NextFloat() >= chance)
                 continue;

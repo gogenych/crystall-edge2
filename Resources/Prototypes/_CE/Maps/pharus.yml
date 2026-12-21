@@ -35,14 +35,14 @@
           spawns:
           - ShadowEater
           - OreCrabGold
-          - OreSpiderCoal
-          - OreSpiderGold
+          - OreSpider
           - Myconid
           - MyconidLumishroom
           - Flem
           - ChromiumSlime
           - ChromiumSlimeBig
           - Skeleton
+          - Zombie
         - type: CEStationLootDistribution
         - type: CEStationWeather
           nodes:

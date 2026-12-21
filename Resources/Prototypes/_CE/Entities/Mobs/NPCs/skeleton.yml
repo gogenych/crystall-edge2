@@ -180,6 +180,7 @@
     # Everything it wore and held is lost with the body otherwise.
     - !type:Undress
       effectTarget: User
+      distance: 0.5
     - !type:SpawnEntityTable
       table: !type:AllSelector
         children:
@@ -572,7 +573,7 @@
       - time: 0.9
         offset: 0.95, 0.0
         easing: QuadIn
-      rotationAnimation: 
+      rotationAnimation:
       - time: 0
         rotation: 0
       - time: 0.9

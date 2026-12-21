@@ -1,0 +1,38 @@
+- type: speechVerb
+  id: CEZombie
+  name: ce-chat-speech-verb-name-zombie
+  speechVerbStrings:
+  - ce-chat-speech-verb-zombie-1
+  - ce-chat-speech-verb-zombie-2
+  - ce-chat-speech-verb-zombie-3
+
+- type: barkSpeech
+  id: CEZombie
+  selectable: false
+  saySound:
+    path: /Audio/Voice/Zombie/zombie-1.ogg
+  askSound:
+    path: /Audio/Voice/Zombie/zombie-2.ogg
+  exclaimSound:
+    path: /Audio/Voice/Zombie/zombie-3.ogg
+  syllableInterval: 0.12
+  charsPerSyllable: 3
+  audioParams:
+    volume: 6
+
+- type: emoteSounds
+  id: CEZombie
+  sound:
+    collection: ZombieScreams
+    params:
+      variation: 0.125
+
+- type: accent
+  id: CEZombie
+  fullReplacements:
+  - ce-accent-zombie-1
+  - ce-accent-zombie-2
+  - ce-accent-zombie-3
+  - ce-accent-zombie-4
+  - ce-accent-zombie-5
+  - ce-accent-zombie-6
