@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared.EntityTable;
 using Content.Shared.EntityTable.EntitySelectors;
 using Content.Shared.Prototypes;
@@ -30,6 +31,13 @@ public sealed partial class SpawnEntityTable : CEEntityEffectBase<SpawnEntityTab
     /// </summary>
     [DataField]
     public float Speed = 2.5f;
+
+    /// <summary>
+    /// Each spawn lands up to this far from the effect's entity in either direction. Spread-out spawns give
+    /// area effects, that throw things away from the center, a direction to throw them in.
+    /// </summary>
+    [DataField]
+    public float Scatter;
 }
 
 public sealed partial class CESpawnEntityTableEffectSystem : CEEntityEffectSystem<SpawnEntityTable>
@@ -40,6 +48,7 @@ public sealed partial class CESpawnEntityTableEffectSystem : CEEntityEffectSyste
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedStackSystem _stack = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     protected override void Effect(ref CEEntityEffectEvent<SpawnEntityTable> args)
     {
@@ -61,20 +70,25 @@ public sealed partial class CESpawnEntityTableEffectSystem : CEEntityEffectSyste
             // Stackable loot drops as one stack.
             if (_proto.Index(id).HasComponent<StackComponent>(EntityManager.ComponentFactory))
             {
-                _stack.SetCount((Spawn(source, id, args.Effect.Speed, random), null), count);
+                _stack.SetCount((Spawn(source, id, args.Effect.Speed, args.Effect.Scatter, random), null), count);
                 continue;
             }
 
             for (var i = 0; i < count; i++)
             {
-                Spawn(source, id, args.Effect.Speed, random);
+                Spawn(source, id, args.Effect.Speed, args.Effect.Scatter, random);
             }
         }
     }
 
-    private EntityUid Spawn(EntityUid source, EntProtoId id, float speed, IRobustRandom random)
+    private EntityUid Spawn(EntityUid source, EntProtoId id, float speed, float scatter, IRobustRandom random)
     {
         var spawned = PredictedSpawnNextToOrDrop(id, source);
+
+        if (scatter > 0f && !_container.IsEntityInContainer(spawned))
+            _transform.SetCoordinates(spawned, Transform(spawned).Coordinates.Offset(new Vector2(
+                random.NextFloat(-scatter, scatter),
+                random.NextFloat(-scatter, scatter))));
 
         if (speed > 0f && !_container.IsEntityInContainer(spawned) && HasComp<PhysicsComponent>(spawned))
             _physics.SetLinearVelocity(spawned, random.NextVector2(speed * 0.8f, speed));

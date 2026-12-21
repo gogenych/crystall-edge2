@@ -45,6 +45,27 @@
     - CEWaterFloorEntity
     - FloorWaterEntity
 
+# Chromium slimes: only in water, like the flems. Never aware of players, they are found by chance.
+- type: mobSpawn
+  id: ChromiumSlime
+  entity: CEMobSlimeChromium
+  weight: 1
+  maxPack: 4
+  awareChance: 0.5
+  conditions:
+  - !type:TileHasEntity
+    entities:
+    - CEWaterFloorEntity
+    - FloorWaterEntity
+
+- type: mobSpawn
+  id: ChromiumSlimeBig
+  parent: ChromiumSlime
+  entity: CEMobSlimeChromiumBig
+  weight: 0.25
+  cost: 2
+  maxPack: 1
+
 # Living stone: only on bare ground under a roof, mostly the caves.
 - type: mobSpawn
   id: OreCreatureBase

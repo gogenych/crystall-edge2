@@ -43,6 +43,7 @@
           collection: WoodDestroy
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
+  - type: Material
   - type: PhysicalComposition
     materialComposition:
       CEWood: 30

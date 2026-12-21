@@ -68,6 +68,14 @@ public sealed partial class JobPrototype : IPrototype
     [DataField]
     public bool SetPreference = false; //CrystallEdge
 
+    // CrystallEdge: jobs that are given only by assignment (bureaucracy), hidden from the lobby
+    /// <summary>
+    /// The job is given only by assignment: it is not chosen in the lobby, but can be assigned through forms and the ID Card Console.
+    /// </summary>
+    [DataField]
+    public bool AssignmentOnly;
+    // CrystallEdge end
+
     /// <summary>
     /// Should the selected traits be applied for this job?
     /// </summary>

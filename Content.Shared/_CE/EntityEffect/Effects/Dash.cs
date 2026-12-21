@@ -1,5 +1,6 @@
 ﻿using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared.Movement.Systems;
+using Content.Shared.Standing;
 using Content.Shared.Throwing;
 using Robust.Shared.Prototypes;
 
@@ -29,12 +30,16 @@ public sealed partial class CEDashEffectSystem : CEEntityEffectSystem<Dash>
 {
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private MovementModStatusSystem _movementMod = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
 
     [Dependency] private EntityQuery<CEZPhysicsComponent> _zPhys = default!;
 
     protected override void Effect(ref CEEntityEffectEvent<Dash> args)
     {
         if (ResolveEffectEntity(args.Args, args.Effect.EffectTarget) is not { } entity)
+            return;
+
+        if (_standing.IsDown(entity)) //Can't dash while crawling
             return;
 
         if (_zPhys.TryComp(args.Args.Target, out var zPhys))

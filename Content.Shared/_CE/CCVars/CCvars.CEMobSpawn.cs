@@ -14,7 +14,7 @@ public sealed partial class CCVars
         CVarDef.Create("ce.mob_spawn.enabled", true, CVar.SERVERONLY);
 
     /// <summary>
-    /// The director stops buying while this many of its mobs are alive on the whole server.
+    /// The director brings no mobs while this many of its mobs are alive on the whole server.
     /// </summary>
     [CVarControl(AdminFlags.VarEdit)]
     public static readonly CVarDef<int> CEMobSpawnServerLimit =

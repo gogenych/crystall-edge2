@@ -13,6 +13,7 @@
       - random:
           shard1: ""
           shard2: ""
+  - type: Material
   - type: PhysicalComposition
     materialComposition:
       CEGlass: 5

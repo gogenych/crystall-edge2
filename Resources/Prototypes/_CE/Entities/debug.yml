@@ -10,6 +10,13 @@
   components:
   - type: PlacementReplacement
     key: walls
+  - type: FloorOccluder
+  - type: SpeedModifierContacts
+    walkSpeedModifier: 0.5
+    sprintSpeedModifier: 0.5
+    ignoreWhitelist:
+      tags:
+      - CEIgnoreWaterSlowdown
   - type: Solution
     id: pool
     solution:

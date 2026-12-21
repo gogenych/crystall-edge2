@@ -27,5 +27,5 @@ public sealed partial class ReagentCloud : CEEntityEffectBase<ReagentCloud>
     public float Duration = 10f;
 
     [DataField]
-    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/Effects/smoke.ogg");
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/Items/smoke_grenade_smoke.ogg");
 }

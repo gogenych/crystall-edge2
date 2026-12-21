@@ -23,6 +23,59 @@
     - !type:RockMask
       inverted: true
 
+# A frozen lake on the surface, always inside the ring of mountains; the caves below stay as they are.
+# One noise cuts the whole lake: where it is high enough there is open water, a little lower it is ice, so the ice
+# is the rim around the water and the lake takes an irregular shape, like the marble caves.
+- type: environsModifier
+  id: FrozenLake
+  steps:
+  - !type:Site # clears the ground of the whole lake, so nothing grows through the ice
+    id: frozenLake
+    distance:
+      min: 40
+      max: 54 # the mountain ring starts about 64 tiles out, the lake itself reaches 24 from its center
+    radius: 22
+    path: false
+  - !type:Fill
+    phase: Places
+    minLevel: 0
+    maxLevel: 0
+    tile: CEIce
+    mask:
+    - !type:SiteMask
+      id: frozenLake
+      radius: 20
+      noiseAmplitude: 4
+      noise:
+        noiseType: OpenSimplex2
+        fractalType: FBm
+        frequency: 0.07
+        octaves: 2
+    - !type:LandMask
+    - !type:RockMask
+      inverted: true
+    - !type:NoiseMask
+      seed: 7
+      threshold: -0.3 # lower = wider ice rim and lake
+      noise: &lakeNoise
+        noiseType: OpenSimplex2
+        fractalType: FBm
+        frequency: 0.06
+        octaves: 2
+  - !type:Fill
+    phase: Places
+    minLevel: 0
+    maxLevel: 0
+    entity: CEWaterFloorEntity
+    mask:
+    - !type:TileMask
+      tiles:
+      - CEIce
+    - !type:NoiseMask
+      seed: 7
+      threshold: -0.1 # lower = more water, thinner ice rim
+      noise: *lakeNoise
+
 # Winding water streams cut through floor and rock of the deepest caves, before any resources.
 - type: environsModifier
   id: UndergroundRivers

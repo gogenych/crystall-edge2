@@ -8,20 +8,13 @@
   description: A shadow that has taken root. It sways even when there is no wind.
   components:
   - type: CEPlant
-    soilResourceGathering:
-      CEGrass: 0.2
-      CEGrassLight: 0.2
-      CEGrassTall: 0.2
-      CEGrassAutumn: 0.2
-      CEGrassAutumnLight: 0.2
-      CEGrassAutumnTall: 0.2
-      CEDirt: 0.2
-      CEDirtSeedbed: 0.2
-      CESnow: 0.2
-      CESnowDeep: 0.2
-      CESnowDeepDeep: 0.2
-      CEMycelium: 0.2
-      CEMyceliumLight: 0.2
+    soilResourceGathering: {} # roots in any floor, the murk is all it needs
+  # Only feeds the medical vision hover bar: without MobState it does nothing, so the tentacle is still not a mob target.
+  # The real death is the Destructible damage trigger below, keep 25 in sync with it.
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      25: Dead
   - type: Physics
     canCollide: true # splash attacks and projectiles can't find it otherwise
   - type: Fixtures
@@ -193,7 +186,6 @@
   - type: CEPlant
     growthLevel: 0
     randomGrowthLevel: true
-    soilResourceGathering: {} # roots in any floor, or it deletes itself on cave stone
 
 - type: entity
   id: CEActionDarkTentacleLash

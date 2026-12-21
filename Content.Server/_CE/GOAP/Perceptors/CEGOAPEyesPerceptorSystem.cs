@@ -3,6 +3,8 @@ using Content.Shared._CE.GOAP.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared.Examine;
 using Content.Shared.Maps;
+using Content.Shared.Stealth;
+using Content.Shared.Stealth.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
@@ -68,11 +70,13 @@ public sealed partial class CEGOAPEyesPerceptorSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private CESharedZLevelsSystem _zLevels = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
     [Dependency] private EntityQuery<TransformComponent> _xformQuery = default!;
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
     [Dependency] private EntityQuery<MapComponent> _mapQuery = default!;
     [Dependency] private EntityQuery<EyeComponent> _eyeQuery = default!;
+    [Dependency] private EntityQuery<InStealthComponent> _stealthQuery = default!;
 
     private readonly HashSet<Entity<IComponent>> _lookupBuffer = new();
     private readonly HashSet<EntityUid> _nearbyBuffer = new();
@@ -169,6 +173,14 @@ public sealed partial class CEGOAPEyesPerceptorSystem : EntitySystem
             // Same rule as PVS: our eye must cover every layer of the target, otherwise it is invisible and slips out of memory.
             var targetLayers = MetaData(target).VisibilityMask;
             if ((visMask & targetLayers) != targetLayers)
+            {
+                _goap.Forget((uid, goap), target);
+                continue;
+            }
+
+            // Cloaked targets below their examine threshold are invisible to eyes, same rule as player examine.
+            if (_stealthQuery.TryComp(target, out var stealth) &&
+                _stealth.GetVisibility(target, stealth) <= stealth.Data.ExamineThreshold)
             {
                 _goap.Forget((uid, goap), target);
                 continue;

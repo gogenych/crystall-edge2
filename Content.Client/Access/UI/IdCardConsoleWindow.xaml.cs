@@ -63,7 +63,7 @@ namespace Content.Client.Access.UI
 
             foreach (var job in jobs)
             {
-                if (!job.OverrideConsoleVisibility.GetValueOrDefault(job.SetPreference))
+                if (!job.OverrideConsoleVisibility.GetValueOrDefault(job.SetPreference || job.AssignmentOnly)) // CrystallEdge: assignment-only jobs stay in the console
                 {
                     continue;
                 }

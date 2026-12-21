@@ -48,7 +48,7 @@ public sealed partial class CEStationMobSpawnComponent : Component
     public float ClusterRadius = 20f;
 
     /// <summary>
-    /// Living mobs allowed around a lone player; also the most budget a cluster saves up.
+    /// Living mobs around a lone player after which no new pack comes; a pack may still overshoot it.
     /// </summary>
     [DataField]
     public int ClusterLimit = 8;
@@ -63,31 +63,29 @@ public sealed partial class CEStationMobSpawnComponent : Component
     public float CountRadius = 35f;
 
     /// <summary>
-    /// Budget a lone player earns every second by day.
+    /// The least a lone player waits for a new pack after one appeared.
     /// </summary>
     [DataField]
-    public float BudgetPerSecond = 0.1f;
+    public TimeSpan MinPause = TimeSpan.FromSeconds(10);
 
     /// <summary>
-    /// Part of that income every next member of a cluster adds; below 1 a group gets less than the sum of its members.
+    /// Pause after a pack per unit of its price (the cost of all its mobs): big packs rest the player for longer.
     /// </summary>
     [DataField]
-    public float ExtraPlayerBudget = 0.5f;
-
-    [DataField]
-    public float NightMultiplier = 2f;
+    public TimeSpan PausePerCost = TimeSpan.FromSeconds(8);
 
     /// <summary>
-    /// Average time between purchases of a cluster; the moments themselves are random.
+    /// Average wait for a pack of a lone player once the pause is over; the moment itself is random.
     /// </summary>
     [DataField]
-    public TimeSpan SpendInterval = TimeSpan.FromSeconds(40);
+    public TimeSpan MeanWait = TimeSpan.FromSeconds(15);
 
     /// <summary>
-    /// A purchase spends a random part of the saved budget, not less than this one.
+    /// How much more often packs come for every next member of a cluster; below 1 a group gets less than the sum of
+    /// its members.
     /// </summary>
     [DataField]
-    public float MinSpendShare = 0.3f;
+    public float ExtraPlayerRate = 0.5f;
 
     /// <summary>
     /// How long a mob that appeared aware remembers where the players were.

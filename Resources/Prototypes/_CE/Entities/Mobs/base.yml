@@ -9,6 +9,7 @@
   abstract: true
   components:
   - type: Climbing
+  - type: FloorOcclusion # wading hides the lower half of the body: water, snowdrifts
   - type: CanMoveInAir
   - type: StandingState
   - type: CEAnimationController

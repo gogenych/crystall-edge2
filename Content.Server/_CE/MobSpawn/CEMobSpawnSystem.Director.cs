@@ -1,5 +1,4 @@
 using System.Numerics;
-using Content.Shared._CE.DayCycle;
 using Content.Shared.CCVar;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Configuration;
@@ -10,15 +9,14 @@ using Robust.Shared.Timing;
 namespace Content.Server._CE.MobSpawn;
 
 /// <summary>
-/// The spawn director: players earn budget, close ones pool it, and at random moments a random part of the pool is
-/// spent on mob packs around them.
+/// The spawn director: every group of close players gets single mob packs at random moments. The bigger the pack's
+/// price, the longer the pause after it. Nothing is saved up while no mob can appear.
 /// </summary>
 public sealed partial class CEMobSpawnSystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
-    [Dependency] private CEDayCycleSystem _dayCycle = default!;
 
     public override void Update(float frameTime)
     {
@@ -69,67 +67,68 @@ public sealed partial class CEMobSpawnSystem
         while (waiting.Count > 0)
         {
             var cluster = TakeCluster(waiting, station.Comp.ClusterRadius);
+            if (IsResting(cluster))
+                continue;
+
             var extra = cluster.Count - 1;
             var limit = station.Comp.ClusterLimit + station.Comp.LimitPerExtraPlayer * extra;
             var free = Math.Min(limit - CountMobsAround(station.Comp, cluster, mobs), serverFree);
-
-            // No saving up while there is no room for mobs.
             if (free <= 0)
                 continue;
 
-            var pool = Earn(station.Comp, cluster, limit);
-            var chance = station.Comp.UpdateInterval / station.Comp.SpendInterval;
+            // A group gets packs more often: both the pause and the wait after it shrink.
+            var rate = 1f + station.Comp.ExtraPlayerRate * extra;
+            var chance = station.Comp.UpdateInterval / station.Comp.MeanWait * rate;
             if (_random.NextFloat() >= chance)
                 continue;
 
-            var spent = Spend(station, cluster, pool, free, out var spawned);
+            // The limit only stops a new pack: the pack itself may overshoot it.
+            var spawned = SpawnRandomPack(station, cluster, out var price);
+            if (spawned == 0)
+                continue;
+
             serverFree -= spawned;
-            Pay(cluster, pool, spent);
+            var pause = TimeSpan.FromSeconds(Math.Max(
+                station.Comp.MinPause.TotalSeconds,
+                price * station.Comp.PausePerCost.TotalSeconds));
+            Rest(cluster, _timing.CurTime + pause / rate);
         }
     }
 
     /// <summary>
-    /// Adds this update's income to the cluster and returns its whole pool.
+    /// Whether any member still pauses after a pack. The whole cluster takes over the latest pause,
+    /// so meeting and parting does not skip it.
     /// </summary>
-    private float Earn(CEStationMobSpawnComponent station, List<DirectorPlayer> cluster, int limit)
+    private bool IsResting(List<DirectorPlayer> cluster)
     {
-        var income = station.BudgetPerSecond *
-                     (float) station.UpdateInterval.TotalSeconds *
-                     (1f + station.ExtraPlayerBudget * (cluster.Count - 1));
-
-        if (!_dayCycle.IsDayNow(cluster[0].Map))
-            income *= station.NightMultiplier;
-
-        var pool = 0f;
+        var until = TimeSpan.Zero;
         foreach (var player in cluster)
         {
-            pool += player.Budget.Budget;
+            if (player.Cooldown.NextSpawn > until)
+                until = player.Cooldown.NextSpawn;
         }
 
-        pool = Math.Min(pool + income, limit);
+        if (until <= _timing.CurTime)
+            return false;
+
+        Rest(cluster, until);
+        return true;
+    }
+
+    private static void Rest(List<DirectorPlayer> cluster, TimeSpan until)
+    {
         foreach (var player in cluster)
         {
-            player.Budget.Budget = pool / cluster.Count;
+            player.Cooldown.NextSpawn = until;
         }
-
-        return pool;
     }
 
     /// <summary>
-    /// Buys packs with a random part of the pool. Returns the budget spent.
+    /// Spawns one pack of a random kind near a random member, trying other kinds while there is no place for it.
+    /// Returns how many mobs appeared and what they cost together.
     /// </summary>
-    private float Spend(
-        Entity<CEStationMobSpawnComponent> station,
-        List<DirectorPlayer> cluster,
-        float pool,
-        int free,
-        out int spawned)
+    private int SpawnRandomPack(Entity<CEStationMobSpawnComponent> station, List<DirectorPlayer> cluster, out float price)
     {
-        spawned = 0;
-        var nowhere = false;
-        var money = pool * _random.NextFloat(station.Comp.MinSpendShare, 1f);
-        var spent = 0f;
-
         var weights = new Dictionary<CEMobSpawnPrototype, float>();
         foreach (var id in station.Comp.Spawns)
         {
@@ -137,44 +136,23 @@ public sealed partial class CEMobSpawnSystem
             weights[spawn] = spawn.Weight;
         }
 
-        while (weights.Count > 0 && free > spawned)
+        while (weights.Count > 0)
         {
             var spawn = _random.Pick(weights);
-            var affordable = (int) ((money - spent) / spawn.Cost);
-            var max = Math.Min(Math.Min(spawn.MaxPack, affordable), free - spawned);
-
-            if (max < Math.Min(spawn.MinPack, free - spawned))
-            {
-                weights.Remove(spawn);
-                continue;
-            }
-
-            var size = _random.Next(Math.Min(spawn.MinPack, max), max + 1);
+            var size = _random.Next(spawn.MinPack, spawn.MaxPack + 1);
             var center = cluster[_random.Next(cluster.Count)].Uid;
-            var count = SpawnPack(station, spawn, Transform(center).Coordinates, size);
-
-            // Nowhere to put these around the cluster: try something else.
-            if (count == 0)
+            var spawned = SpawnPack(station, spawn, Transform(center).Coordinates, size);
+            if (spawned > 0)
             {
-                weights.Remove(spawn);
-                nowhere = true;
-                continue;
+                price = spawned * spawn.Cost;
+                return spawned;
             }
 
-            spawned += count;
-            spent += count * spawn.Cost;
+            weights.Remove(spawn);
         }
 
-        // No saving up where nothing can appear, e.g. deep in the city.
-        return spawned == 0 && nowhere ? money : spent;
-    }
-
-    private void Pay(List<DirectorPlayer> cluster, float pool, float spent)
-    {
-        foreach (var player in cluster)
-        {
-            player.Budget.Budget = (pool - spent) / cluster.Count;
-        }
+        price = 0f;
+        return 0;
     }
 
     /// <summary>
@@ -186,7 +164,7 @@ public sealed partial class CEMobSpawnSystem
         foreach (var (uid, map, position) in GetPlayers())
         {
             if (TryGetStation(uid, out var own) && own.Owner == station.Owner)
-                result.Add(new DirectorPlayer(uid, map, position, EnsureComp<CEMobSpawnBudgetComponent>(uid)));
+                result.Add(new DirectorPlayer(uid, map, position, EnsureComp<CEMobSpawnCooldownComponent>(uid)));
         }
 
         return result;
@@ -244,7 +222,11 @@ public sealed partial class CEMobSpawnSystem
         {
             foreach (var player in cluster)
             {
-                if (player.Map != map || Vector2.DistanceSquared(player.Position, position) > radiusSquared)
+                if (Vector2.DistanceSquared(player.Position, position) > radiusSquared)
+                    continue;
+
+                // Other levels of the same z-network count too, or stairs would reset the limit.
+                if (player.Map != map && !_zLevels.TryGetZLevelOffset(map, player.Map, out _))
                     continue;
 
                 count++;
@@ -259,5 +241,5 @@ public sealed partial class CEMobSpawnSystem
         EntityUid Uid,
         EntityUid Map,
         Vector2 Position,
-        CEMobSpawnBudgetComponent Budget);
+        CEMobSpawnCooldownComponent Cooldown);
 }

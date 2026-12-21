@@ -20,6 +20,8 @@
     damageModifierSet: CERock
   - type: Injurable
     damageContainer: StructuralInorganic
+  - type: CEGOAPSteering
+    smash: true
   - type: CEGOAP
     behaviors:
     - Coward
@@ -114,6 +116,8 @@
     damageModifierSet: CERock
   - type: Injurable
     damageContainer: StructuralInorganic
+  - type: CEGOAPSteering
+    smash: true
   - type: CEGOAP
     behaviors:
     - MeleeAttacker

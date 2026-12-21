@@ -10,6 +10,9 @@
   description: An odd looking fish standing on two stubby legs.
   categories: [ ForkFiltered ]
   components:
+  - type: Tag
+    tags:
+    - CEIgnoreWaterSlowdown
   - type: MobThresholds
     thresholds:
       0: Alive

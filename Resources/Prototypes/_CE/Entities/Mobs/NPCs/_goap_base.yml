@@ -11,6 +11,5 @@
   - type: CEGOAPPainPerceptor
   - type: CEGOAPSteering
     climb: true
-  # NPCs don't aim with a mouse; keep them turning towards where they walk in combat mode.
+    smash: false # most mobs are too weak to break walls
   - type: CombatMode
-    toggleMouseRotator: false

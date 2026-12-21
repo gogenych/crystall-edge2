@@ -14,11 +14,14 @@ public sealed partial class CESpawnedMobComponent : Component
 }
 
 /// <summary>
-/// The player's share of the spawn budget. Players close to each other pool their shares.
+/// The pause of the spawn director for this player. Players close to each other share the latest one.
 /// </summary>
 [RegisterComponent]
-public sealed partial class CEMobSpawnBudgetComponent : Component
+public sealed partial class CEMobSpawnCooldownComponent : Component
 {
+    /// <summary>
+    /// No pack is brought around the player before this time.
+    /// </summary>
     [DataField]
-    public float Budget;
+    public TimeSpan NextSpawn;
 }

@@ -1,0 +1,471 @@
+# Chromium slimes: a small one and a big one that splits into small ones when popped.
+- type: entity
+  abstract: true
+  id: CEMobSlimeChromiumBase
+  parent:
+  - CEMobSimple
+  - CEMobCombat
+  - CEMobGOAPBase
+  categories: [ ForkFiltered ]
+  components:
+  - type: Tag
+    tags:
+    - CEIgnoreWaterSlowdown
+  - type: CEGOAP
+    behaviors:
+    - MeleeAttacker
+    - Explorer
+  - type: NpcFactionMember
+    factions:
+    - CEMonsters
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 1.5
+
+- type: entity
+  parent: CEMobSlimeChromiumBase
+  id: CEMobSlimeChromium
+  name: chromium slime
+  description: A wobbly blob of living chromium. Pops when destroyed.
+  components:
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      25: Dead
+  - type: CEWeapon
+    range: 0.5
+    effectSlots:
+      OnHit:
+      - !type:WeaponArcAttack
+        arcWidth: 40
+        effects:
+        - !type:Damage
+          damage:
+            types:
+              Piercing: 3
+    animations:
+      Primary:
+      - anim: RatBite
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _CE/Mobs/slime.rsi
+    layers:
+    - map: [ "base" ]
+      state: base
+      shader: unshaded
+    - map: [ "jump" ]
+      state: jump
+      shader: unshaded
+      visible: false
+  # The jump sprite replaces the body while the leap lasts
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CEAnimationAppearanceVisuals.Key:
+        base:
+          jump: { visible: false }
+          default: { visible: true }
+        jump:
+          jump: { visible: true }
+          default: { visible: false }
+  - type: CEGOAP
+    actions:
+    # Cheaper than a plain bite, so it is used whenever rested
+    - !type:CEGOAPUseAction
+      actionPrototype: CEActionChromiumSlimeJump
+      target: Enemy
+      range: 4
+      preconditions:
+        Rested: true
+      effects:
+        EnemyDead: true
+      cost: 0.5
+  - type: PointLight
+    color: "#6c9bd6"
+    radius: 2.5
+    energy: 1.5
+  - type: CESpawnAnimation
+    animation: ChromiumSlimeSpawn
+  - type: CEIdleAnimation
+    animation:
+      scaleAnimation:
+      - time: 0.0
+        scale: 1.1, 0.9
+      - time: 0.5
+        scale: 0.9, 1.1
+      - time: 1.0
+        scale: 1.1, 0.9
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: CEDestructionEffect
+    effects:
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEEffectChromiumSplashArea
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Voice/Slime/slime_squish.ogg
+        params:
+          variation: 0.1
+    - !type:SpawnEntityTable
+      table: !type:AllSelector
+        children:
+        - id: CEChromiumSlime
+          prob: 0.25
+        - !type:GroupSelector
+          prob: 0.5
+          children:
+          - id: CECoinCopper1
+            weight: 5
+          - id: CEGlassShard
+          - id: CEBone1
+          - id: CEFoodMeatHuman
+            weight: 0.2
+
+- type: entity
+  parent: CEMobSlimeChromiumBase
+  id: CEMobSlimeChromiumBig
+  name: big chromium slime
+  description: A huge wobbly blob of living chromium. Splits into smaller slimes when destroyed.
+  components:
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      75: Dead
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 0.75
+  # Mob pushing sums both mobs' strength, so -50 cancels a player's 50: nobody pushes the leaping slime back.
+  # Only the big one: among the little ones it would pull them into a heap
+  - type: MobCollision
+    strength: -50
+  - type: CEWeapon
+    range: 0.9
+    effectSlots:
+      OnHit:
+      - !type:WeaponArcAttack
+        arcWidth: 360
+        effects:
+        - !type:Damage
+          damage:
+            types:
+              Blunt: 10
+        - !type:ThrowFrom
+          distance: 1
+    animations:
+      Primary:
+      - anim: BigChromiumSlimeAttack
+  - type: Sprite
+    drawdepth: Mobs
+    scale: 2, 2
+    sprite: _CE/Mobs/slime.rsi
+    layers:
+    - map: [ "base" ]
+      state: base
+      shader: unshaded
+  - type: PointLight
+    color: "#6c9bd6"
+    radius: 4
+    energy: 2
+  - type: CESpawnAnimation
+    animation: BigChromiumSlimeSpawn
+  - type: CEIdleAnimation
+    animation:
+      scaleAnimation:
+      - time: 0.0
+        scale: 2.1, 1.9
+      - time: 0.5
+        scale: 1.9, 2.1
+      - time: 1.0
+        scale: 2.1, 1.9
+  - type: CEWalkingAnimation
+    animation:
+      scaleAnimation:
+      - time: 0
+        scale: 2.04, 1.96
+      - time: 0.2
+        scale: 1.96, 2.04
+      - time: 0.3
+        scale: 2.04, 1.96
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: CEDestructionEffect
+    effects:
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEEffectChromiumSplashArea
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Voice/Slime/slime_squish.ogg
+        params:
+          pitch: 0.7
+          variation: 0.1
+    # The little ones are spawned first so the area throw below scatters them along with everyone else
+    - !type:SpawnEntityTable
+      scatter: 0.2
+      table: !type:AllSelector
+        children:
+        - id: CEMobSlimeChromium
+          amount: !type:RangeNumberSelector
+            range: 2, 3
+    - !type:AreaEffect
+      range: 2.5
+      whitelist:
+        components:
+        - MobState
+      effects:
+      - !type:ThrowFrom
+        distance: 2
+
+- type: entityEffectAnimation
+  id: ChromiumSlimeSpawn
+  movementSpeed: 0
+  duration: 1
+  events:
+    0:
+    - !type:UserAnimation
+      scaleAnimation:
+      - time: 0.0
+        scale: 2.0, 0.1
+      - time: 0.9
+        scale: 1.0, 1.0
+      colorAnimation:
+      - time: 0.0
+        color: "#ffffff01"
+      - time: 0.9
+        color: "#ffffff"
+
+- type: entityEffectAnimation
+  id: BigChromiumSlimeAttack
+  movementSpeed: 0
+  duration: 1.5
+  events:
+    0:
+    - !type:Dash
+      distance: 1.1
+      speed: 3
+    - !type:PlaySound
+      sound:
+        path: /Audio/Voice/Slime/slime_squish.ogg
+        params:
+          pitch: 0.6
+          variation: 0.1
+    # Where the dash lands: the offset is rotated by the attack angle, which points south at zero
+    - !type:SpawnEntity
+      effectTarget: User
+      offset: 0, -1.1
+      spawns:
+      - CEEffectChromiumBurstTelegraphy
+    - !type:UserAnimation
+      scaleAnimation:
+      - time: 0.0
+        scale: 2.4, 1.6
+        easing: QuadOut
+      - time: 0.25
+        scale: 1.6, 2.4
+        easing: QuadOut
+      - time: 0.65
+        scale: 1.6, 2.4
+      - time: 0.9
+        scale: 2.4, 1.6
+        easing: QuadIn
+      - time: 1.1
+        scale: 2, 2
+        easing: QuadOut
+      offsetAnimation:
+      - time: 0.0
+        offset: 0, 0
+      - time: 0.25
+        offset: 0, 0.4
+        easing: QuadOut
+      - time: 0.65
+        offset: 0, 0.4
+      - time: 0.9
+        offset: 0, 0
+        easing: QuadIn
+    1.0:
+    - !type:WeaponEffectSlot
+      slot: OnHit
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEEffectChromiumSplashArea
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Effects/Fluids/splat.ogg
+        params:
+          variation: 0.1
+
+- type: entity
+  id: CEEffectChromiumBurstTelegraphy
+  name: chromium burst telegraphy
+  suffix: VFX
+  categories: [ HideSpawnMenu, ForkFiltered ]
+  save: false
+  components:
+  - type: Transform
+  - type: Sprite
+    drawdepth: BelowMobs
+    sprite: _CE/Effects/chromium_burst_telegraphy.rsi
+    layers:
+    - state: effect
+      shader: unshaded
+  - type: PointLight
+    color: "#6c9bd6"
+    radius: 3.5
+  - type: TimedDespawn
+    lifetime: 2
+
+- type: entityEffectAnimation
+  id: BigChromiumSlimeSpawn
+  movementSpeed: 0
+  duration: 1
+  events:
+    0:
+    - !type:UserAnimation
+      scaleAnimation:
+      - time: 0.0
+        scale: 4.0, 0.1
+      - time: 0.9
+        scale: 2.0, 2.0
+      colorAnimation:
+      - time: 0.0
+        color: "#ffffff01"
+      - time: 0.9
+        color: "#ffffff"
+
+- type: entity
+  id: CEEffectChromiumSplashArea
+  name: chromium splash
+  suffix: VFX
+  categories: [ HideSpawnMenu, ForkFiltered ]
+  save: false
+  components:
+  - type: Transform
+  - type: Sprite
+    drawdepth: Effects
+    sprite: _CE/Effects/chromium_splash.rsi
+    layers:
+    - state: effect
+      shader: unshaded
+      offset: 0, 0
+    - state: effect
+      shader: unshaded
+      offset: 1.1, 0
+    - state: effect
+      shader: unshaded
+      offset: -1.1, 0
+    - state: effect
+      shader: unshaded
+      offset: 0, 1.1
+    - state: effect
+      shader: unshaded
+      offset: 0, -1.1
+    - state: effect
+      shader: unshaded
+      offset: 0.75, 0.75
+    - state: effect
+      shader: unshaded
+      offset: -0.75, 0.75
+    - state: effect
+      shader: unshaded
+      offset: 0.75, -0.75
+    - state: effect
+      shader: unshaded
+      offset: -0.75, -0.75
+  - type: PointLight
+    color: "#6c9bd6"
+    radius: 3
+    energy: 2
+  - type: TimedDespawn
+    lifetime: 1.4
+
+# -- Small slime leap --
+
+- type: entity
+  id: CEActionChromiumSlimeJump
+  name: chromium slime jump
+  description: The slime crouches, then leaps at the target.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CEVisualizeRadiusTargetAction
+  - type: CEVisualizeWideLineAction
+    width: 0.5
+  - type: Action
+    useDelay: 6
+  - type: TargetAction
+    range: 4
+    interactOnMiss: false
+  - type: EntityTargetAction
+    event: !type:CEEntityTargetActionAnimationEvent
+      animation: ChromiumSlimeJump
+
+# Glows and wobbles while it crouches, then dashes at the target
+- type: entityEffectAnimation
+  id: ChromiumSlimeJump
+  lockRotation: true
+  movementSpeed: 0
+  duration: 1.2
+  events:
+    0:
+    - !type:SetTimedAppearance
+      key: jump
+      duration: 1.2
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Voice/Slime/slime_squish.ogg
+        params:
+          pitch: 0.8
+          variation: 0.1
+    - !type:UserAnimation
+      scaleAnimation:
+      - time: 0
+        scale: 1, 1
+      - time: 0.2
+        scale: 1.2, 0.8
+        easing: QuadOut
+      - time: 0.4
+        scale: 0.85, 1.15
+        easing: QuadInOut
+      colorAnimation:
+      - time: 0
+        color: "#ffffff"
+      - time: 0.2
+        color: "#9fe6ff"
+      - time: 0.4
+        color: "#ffffff"
+    0.4:
+    - !type:Dash
+      distance: 4
+      speed: 8
+    0.9:
+    - !type:PlaySound
+      positional: true
+      sound:
+        path: /Audio/Effects/Fluids/splat.ogg
+        params:
+          variation: 0.1
+    - !type:WeaponArcAttack
+      arcWidth: 120
+      rangeMultiplier: 2
+      effects:
+      - !type:Damage
+        damage:
+          types:
+            Blunt: 5

@@ -431,3 +431,14 @@
   - !type:StackResource
     stack: CEMachinePartCoalDiffuser
     count: 1
+
+- type: tradeOffer
+  id: SellFlemLeg
+  list: General
+  category: TradeOrders
+  chance: 0.3
+  stock: 5, 10
+  cost:
+  - !type:ProtoIdResource
+    protoId: CEFoodMeatFlemLeg
+    count: 1

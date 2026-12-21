@@ -34,7 +34,8 @@ public sealed partial class MaterialResource : CEResourceRequirement
         var count = 0;
         foreach (var ent in placedEntities)
         {
-            if (!entManager.TryGetComponent<PhysicalCompositionComponent>(ent, out var material)
+            if (!entManager.HasComponent<MaterialComponent>(ent)
+                || !entManager.TryGetComponent<PhysicalCompositionComponent>(ent, out var material)
                 || !material.MaterialComposition.TryGetValue(Material, out var value))
                 continue;
 
@@ -52,7 +53,8 @@ public sealed partial class MaterialResource : CEResourceRequirement
         var candidates = new List<(EntityUid Uid, int UnitValue)>();
         foreach (var placedEntity in placedEntities)
         {
-            if (!entManager.TryGetComponent<PhysicalCompositionComponent>(placedEntity, out var material))
+            if (!entManager.HasComponent<MaterialComponent>(placedEntity)
+                || !entManager.TryGetComponent<PhysicalCompositionComponent>(placedEntity, out var material))
                 continue;
             if (!material.MaterialComposition.TryGetValue(Material, out var unitValue) || unitValue <= 0)
                 continue;

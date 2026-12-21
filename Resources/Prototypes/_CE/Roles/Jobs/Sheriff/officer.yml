@@ -1,6 +1,7 @@
 - type: job
   id: CEOfficer
-  setPreference: true
+  setPreference: false
+  assignmentOnly: true
   name: ce-job-name-officer
   description: ce-job-desc-officer
   playTimeTracker: CEJobOfficer

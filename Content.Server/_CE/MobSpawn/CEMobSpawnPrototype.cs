@@ -5,7 +5,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototy
 namespace Content.Server._CE.MobSpawn;
 
 /// <summary>
-/// A kind of mob pack the spawn director can buy outside the city.
+/// A kind of mob pack the spawn director can bring outside the city.
 /// </summary>
 [Prototype("mobSpawn")]
 public sealed partial class CEMobSpawnPrototype : IPrototype, IInheritingPrototype
@@ -30,7 +30,7 @@ public sealed partial class CEMobSpawnPrototype : IPrototype, IInheritingPrototy
     public float Weight = 1f;
 
     /// <summary>
-    /// Budget paid for every mob of the pack.
+    /// Price of every mob of the pack: the pause after the pack grows with it.
     /// </summary>
     [DataField]
     public float Cost = 1f;

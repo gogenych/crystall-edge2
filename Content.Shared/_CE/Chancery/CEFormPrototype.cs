@@ -149,7 +149,7 @@ public sealed partial class CEFormFieldJob : CEFormField
 
     public bool IsAllowed(IPrototypeManager proto, JobPrototype job)
     {
-        if (!job.SetPreference)
+        if (!job.SetPreference && !job.AssignmentOnly)
             return false;
 
         if (HeadsOnly)

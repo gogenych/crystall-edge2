@@ -28,7 +28,6 @@
             #Citizens
             CEBard: [ 2, 2 ]
             CESheriff: [ 1, 1 ]
-            CEOfficer: [ 0, 0 ]
             CETownfolk: [ -1, -1 ]
         - type: CEStationEnvirons
           environs: Pharus
@@ -41,6 +40,8 @@
           - Myconid
           - MyconidLumishroom
           - Flem
+          - ChromiumSlime
+          - ChromiumSlimeBig
         - type: CEStationLootDistribution
         - type: CEStationWeather
           nodes:
@@ -257,9 +258,6 @@
     tile: CECobblestone
     ramp: CEZLevelStairsDirtCliff
     wideUntil: 46
-    lamp: CELamppostSingleAlwaysPowered
-    lampEvery: 9
-    lampUntil: 55
     loops:
       min: 1
       max: 2
@@ -276,6 +274,7 @@
   - MarbleCaves
   - BrassRuins
   - SurfaceRuins
+  - FrozenLake
   - UndergroundRivers
   - ChromiumSlime
   - OreCoal
