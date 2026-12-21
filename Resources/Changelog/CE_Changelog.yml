@@ -2498,3 +2498,23 @@
   id: 1195
   time: '2026-12-19T21:16:22.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/658
+- author: TheShuEd
+  changes:
+  - message: Added chromium slimes.
+    type: Add
+  - message: Added a frozen lake on the surface near the city.
+    type: Add
+  - message: Flem legs are now wanted in the trade orders.
+    type: Add
+  - message: Flems and slimes are no longer slowed by water.
+    type: Tweak
+  - message: Most monsters will no longer attack walls. Only ore crabs and ore spiders
+      still do.
+    type: Tweak
+  - message: Monsters can no longer see stealthed characters.
+    type: Tweak
+  - message: Dashing no longer works while lying down.
+    type: Fix
+  id: 1196
+  time: '2026-12-21T00:45:03.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/661
