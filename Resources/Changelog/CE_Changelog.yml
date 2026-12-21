@@ -2518,3 +2518,11 @@
   id: 1196
   time: '2026-12-21T00:45:03.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/661
+- author: TheShuEd
+  changes:
+  - message: Skeletons added! 30% chance to be ghost role. Skulls are now wanted in
+      the trade orders.
+    type: Add
+  id: 1197
+  time: '2026-12-21T15:56:41.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/662
