@@ -1,0 +1,645 @@
+# A skeleton of the caves, a monster like the others: a single sprite with hands and clothing slots on it,
+# no body, organs, humanoid profile, blood or SSD.
+# Wants a melee weapon above all: picks one up off the ground the moment it sees one.
+# Armed, it fights with the weapon. Unarmed, it kicks the weapon out of an armed enemy's hands
+# (a kick drains stamina, an enemy out of stamina drops what it holds) and brawls with an unarmed one.
+# Every swing is now and then the secondary attack: a kick, or the weapon's own.
+# Attacks need Rested, so a tired skeleton falls back to staying safe: runs from the enemy while it is near,
+# stands still to recover once away, and strikes only when cornered.
+- type: entity
+  parent:
+  - CEMobSimple
+  - CEMobCombat
+  - StripableInventoryBase
+  - CEMobGOAPBase
+  id: CEMobSkeletonWarrior
+  name: skeleton
+  description: Scary
+  categories: [ ForkFiltered ]
+  components:
+  - type: NpcFactionMember
+    factions:
+    - CEMonsters
+  # The body is a ready-made sprite. The clothing layers are only declared here to keep their draw order.
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _CE/Mobs/Species/Skeleton/parts.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: full
+    - map: [ "skeleton_eyes" ]
+      state: eyes
+      shader: unshaded
+    - map: [ "pants" ]
+    - map: [ "shoes" ]
+    - map: [ "shirt" ]
+    - map: [ "gloves" ]
+    - map: [ "ears" ]
+    - map: [ "outerClothing" ]
+    - map: [ "cloak" ]
+    - map: [ "belt" ]
+    - map: [ "belt2" ]
+    - map: [ "neck" ]
+    - map: [ "back" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+    - map: [ "pocket1" ]
+    - map: [ "pocket2" ]
+  - type: Inventory
+    templateId: CEHuman
+  - type: Hands
+    startingHands:
+      hand_right:
+        location: Right
+      hand_left:
+        location: Left
+  - type: ComplexInteraction
+  - type: RotationVisuals
+    defaultRotation: 90
+    horizontalRotation: 90
+  - type: Damageable
+    damageModifierSet: CESkeleton
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      66: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds: {}
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 4
+  - type: Stamina
+    baseCritThreshold: 80
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 130
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Tag
+    tags:
+    - FootstepSound
+  - type: MovementAlwaysTouching
+  - type: CESkillStorage
+  - type: CEMurkDissolvingStatus
+    dissolved: 0.60
+    overlayEnabled: false
+    soundEnabled: false
+    shaderEnabled: false
+  - type: CEMurkDissolvingAccent
+  - type: Speech
+    speechVerb: Skeleton
+  - type: CEBarkSpeech
+    barkSpeech: Skeleton
+  - type: Vocal
+    emoteSounds: Skeleton
+  - type: CESpawnAnimation
+    animation: SkeletonRiseFromGround
+  # Every skeleton comes dressed differently: each slot rolls on its own, empty most of the time.
+  # Half of them have no weapon, they punch and kick and take one off whoever drops it.
+  - type: CERandomEquipment
+    hands:
+    - !type:GroupSelector
+      prob: 0.33
+      children:
+      - id: CEWeaponDaggerIron
+      - id: CEWeaponDaggerHatchet
+      - id: CEWeaponDaggerSickle
+      - id: CEWeaponClubWooden
+      - id: CEWeaponSwordIron
+      - id: CEWeaponSkimitarIron
+      - id: CEWeaponRapierIron
+      - id: CEWeaponHammerIron
+    slots:
+      mask: !type:GroupSelector
+        prob: 0.2
+        children:
+        - id: CEClothingMaskNeckerchief
+        - id: CEClothingMaskRedNeckerchief
+        - id: CEClothingMaskGreenNeckerchief
+      shirt: !type:GroupSelector
+        prob: 0.3
+        children:
+        - id: CEClothingShirtBlack
+        - id: CEClothingShirtGray
+        - id: CEClothingShirtWarriorGarb
+      pants: !type:GroupSelector
+        prob: 0.3
+        children:
+        - id: CEClothingPantsBrown
+        - id: CEClothingPantsHunter
+        - id: CEClothingPantsLoincloth
+      shoes: !type:GroupSelector
+        prob: 0.1
+        children:
+        - id: CEClothingShoesSandals
+      cloak: !type:GroupSelector
+        prob: 0.3
+        children:
+        - id: CEClothingCloakCapeBarbarian
+        - id: CEClothingCloakCapeFur
+        - id: CEClothingCloakCoatFur
+      back: !type:GroupSelector
+        prob: 0.2
+        children:
+        - id: CEClothingBackBackpack
+        - id: CEClothingBackSatchel
+    storage:
+      back: !type:GroupSelector
+        rolls: !type:RangeNumberSelector
+          range: 1, 3
+        children:
+        - id: CECoinCopper5
+          weight: 4
+        - id: CELantern
+        - id: CERope
+  # A ghost may take the skeleton over. Only a share of them offer it, or the ghost role list would drown in skeletons.
+  # When the player leaves, the role is offered again and GOAP takes the body back.
+  - type: GhostRole
+    name: ce-ghost-role-skeleton-name
+    description: ce-ghost-role-skeleton-description
+    rules: ce-ghost-role-skeleton-rules
+    prob: 0.3
+    allowMovement: true
+  - type: GhostTakeoverAvailable
+  # The mind of a player in the skeleton moves into the skull it leaves behind.
+  - type: CETransferMindOnDestruction
+    heir: CESkeletonSkull
+  - type: CEDestructionEffect
+    effects:
+    # Everything it wore and held is lost with the body otherwise.
+    - !type:Undress
+      effectTarget: User
+    - !type:SpawnEntityTable
+      table: !type:AllSelector
+        children:
+        - id: CEBone1
+          amount: !type:RangeNumberSelector
+            range: 6, 10
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: CEBoneCrack
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: CEGOAPEyesPerceptor
+    visionRadius: 8
+    components:
+    - type: NpcFactionMember
+    - type: CEWeapon
+  - type: CEGOAPEntityConditionSensor
+    entries:
+    - conditionKey: HasWeapon
+      target: Self
+      conditions:
+      - !type:HoldingMeleeWeapon
+    - conditionKey: EnemyArmed
+      target: Enemy
+      conditions:
+      - !type:HoldingMeleeWeapon
+  - type: CEGOAPHasTargetSensor
+    entries:
+    - conditionKey: HasEnemy
+      target: Enemy
+  - type: CEGOAPRangeToTargetSensor
+    entries:
+    - conditionKey: EnemyNear
+      target: Enemy
+      range: 4
+  - type: CEGOAPRestedSensor
+    entries:
+    # The costlier secondary swing: a skeleton that can afford it can afford any attack.
+    - conditionKey: Rested
+      useType: Secondary
+      recoverThreshold: 0.5
+  - type: CEGOAP
+    behaviors:
+    - Explorer
+    targets:
+      Self: !type:CEGOAPSelectorSelf
+      Enemy: !type:CEGOAPSelectorNearestKnown
+        conditions:
+        - !type:InEnemyFaction
+        - !type:Incapacitated
+          inverted: true
+      Weapon: !type:CEGOAPSelectorNearestKnown
+        conditions:
+        - !type:IsMeleeWeapon
+        - !type:InContainer
+          inverted: true
+    goals:
+    - desiredState:
+        HasWeapon: true
+      priority: 1.5
+    # Never active while the enemy holds nothing: the key is false then, which is the desired state.
+    - desiredState:
+        EnemyArmed: false
+      preconditions:
+        HasWeapon: false
+        HasEnemy: true
+      priority: 1.2
+    - desiredState:
+        EnemyDead: true
+      preconditions:
+        HasEnemy: true
+      priority: 1
+    - desiredState:
+        Safe: true
+      preconditions:
+        HasEnemy: true
+      priority: 0.9
+    actions:
+    - !type:CEGOAPPickUpAction
+      target: Weapon
+      range: 1
+      effects:
+        HasWeapon: true
+      cost: 1
+    - !type:CEGOAPMeleeAttackAction
+      target: Enemy
+      range: 1
+      preconditions:
+        Rested: true
+      effects:
+        EnemyDead: true
+      cost: 1
+      useType: Primary
+      secondaryChance: 0.35
+      angleVariation: 5
+    # Unarmed: the kick is the secondary button, which the body provides.
+    - !type:CEGOAPMeleeAttackAction
+      target: Enemy
+      range: 1
+      preconditions:
+        HasWeapon: false
+        EnemyArmed: true
+        Rested: true
+      effects:
+        EnemyArmed: false
+      cost: 1
+      useType: Secondary
+      angleVariation: 5
+    - !type:CEGOAPFleeAction
+      target: Enemy
+      preconditions:
+        EnemyNear: true
+      effects:
+        Safe: true
+      cost: 1
+    # Wandering about once away.
+    - !type:CEGOAPExploreAction
+      preconditions:
+        EnemyNear: false
+        Rested: true
+      effects:
+        Safe: true
+      cost: 1
+      exploreRadius: 3
+      arriveRange: 0.5
+      minIdleTime: 0.2
+      maxIdleTime: 0.6
+    # Resting in place: without the Rested gate a calm skeleton would wander instead of recovering.
+    - !type:CEGOAPIdleAction
+      preconditions:
+        EnemyNear: false
+        Rested: false
+      effects:
+        Safe: true
+      cost: 1
+    # Flee can't execute while cornered, so this is the fallback.
+    - !type:CEGOAPMeleeAttackAction
+      target: Enemy
+      range: 1
+      preconditions:
+        EnemyNear: true
+      effects:
+        Safe: true
+      cost: 5
+      useType: Primary
+      secondaryChance: 0.35
+      angleVariation: 5
+
+# What is left of a skeleton: a skull that can be picked up. The mind of a player who was the skeleton lives on in it.
+- type: entity
+  parent:
+  - BaseControllable
+  - CEMobDamageable
+  id: CESkeletonSkull
+  name: skull
+  description: Alas poor Yorick...
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Skeleton/parts.rsi
+    noRot: true
+    layers:
+    - state: head
+    - state: eyes
+      shader: unshaded
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 30
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Item
+    size: Normal
+  - type: Damageable
+    damageModifierSet: CESkeleton
+  - type: MobState
+    allowedStates:
+    - Alive
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: CEBoneCrack
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: CEMurkDissolvingStatus
+    dissolved: 0.60
+    overlayEnabled: false
+    soundEnabled: false
+    shaderEnabled: false
+  - type: CEMurkDissolvingAccent
+  - type: Speech
+    speechVerb: Skeleton
+  - type: CEBarkSpeech
+    barkSpeech: Skeleton
+  - type: Vocal
+    emoteSounds: Skeleton
+  - type: Emoting
+  - type: Grammar
+    attributes:
+      proper: true
+
+#MARK: Rise from the ground
+
+# Climbs out of the ground like the ore creatures do, in a cloud of dust and flying bone fragments
+- type: entityEffectAnimation
+  id: SkeletonRiseFromGround
+  movementSpeed: 0
+  duration: 2
+  events:
+    0:
+    - !type:UserAnimation
+      offsetAnimation:
+      - time: 0
+        offset: 0, -0.55
+      - time: 1.7
+        offset: 0, 0
+        easing: QuadOut
+      colorAnimation:
+      - time: 0
+        color: "#ffffff00"
+      - time: 0.9
+        color: "#ffffff"
+      rotationAnimation:
+      - time: 0
+        rotation: 0
+      - time: 0.3
+        rotation: 8
+        easing: QuadOut
+      - time: 0.7
+        rotation: -8
+        easing: QuadInOut
+      - time: 1.1
+        rotation: 6
+        easing: QuadInOut
+      - time: 1.5
+        rotation: -3
+        easing: QuadInOut
+      - time: 1.8
+        rotation: 0
+        easing: QuadOut
+    - !type:PlaySound
+      positional: true
+      sound:
+        collection: CEDigging
+        params:
+          volume: -4
+    - !type:SpawnEntity
+      effectTarget: User
+      spawns:
+      - CEDustTileEffect
+    0.3:
+    - !type:SpawnEntity
+      effectTarget: User
+      offset: 0, 0.1
+      spawns:
+      - CEDustEffect
+      - CESkeletonBoneVFX1
+      - CESkeletonBoneVFX2
+    - !type:PlaySound
+      positional: true
+      sound:
+        collection: CEBoneCrack
+        params:
+          volume: -6
+          variation: 0.1
+    0.8:
+    - !type:SpawnEntity
+      effectTarget: User
+      offset: -0.2, 0.1
+      spawns:
+      - CESkeletonBoneVFX3
+      - CESkeletonBoneVFX4
+    - !type:PlaySound
+      positional: true
+      sound:
+        collection: CEBoneCrack
+        params:
+          volume: -6
+          variation: 0.1
+
+# A bone fragment that exists only as a picture: it flies up and out of the dust, spins, falls and fades.
+# Not an item, nothing is left behind.
+- type: entity
+  abstract: true
+  id: CESkeletonBoneVFXBase
+  name: bone fragment
+  suffix: VFX
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Materials/bones.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: bone_1
+  - type: Physics
+    canCollide: false
+  - type: Tag
+    tags:
+    - HideContextMenu
+  - type: AnimationPlayer
+  - type: TimedDespawn
+    lifetime: 1.3
+  # Fades out on the client over the end of the lifetime, so nothing is left to blink when the animation ends
+  - type: CETimedDespawnFadeout
+    fadeInEnd: 0
+    fadeOutStart: 0.55
+
+- type: entity
+  parent: CESkeletonBoneVFXBase
+  id: CESkeletonBoneVFX1
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    layers:
+    - state: bone_1
+  - type: CESpawnAnimation
+    animation: SkeletonBoneFly1
+
+- type: entity
+  parent: CESkeletonBoneVFXBase
+  id: CESkeletonBoneVFX2
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    layers:
+    - state: bone_2
+  - type: CESpawnAnimation
+    animation: SkeletonBoneFly2
+
+- type: entity
+  parent: CESkeletonBoneVFXBase
+  id: CESkeletonBoneVFX3
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    layers:
+    - state: bone_3
+  - type: CESpawnAnimation
+    animation: SkeletonBoneFly3
+
+- type: entity
+  parent: CESkeletonBoneVFXBase
+  id: CESkeletonBoneVFX4
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    layers:
+    - state: bone_1
+  - type: CESpawnAnimation
+    animation: SkeletonBoneFly4
+
+- type: entityEffectAnimation
+  id: SkeletonBoneFly1
+  movementSpeed: 0
+  duration: 3 # outlives the despawn, or the sprite jumps back to its start for a frame when the animation ends
+  events:
+    0:
+    - !type:UserAnimation
+      offsetAnimation:
+      - time: 0
+        offset: 0, 0.1
+      - time: 0.35
+        offset: 0.5, 0.4
+        easing: QuadOut
+      - time: 0.9
+        offset: 0.95, 0.0
+        easing: QuadIn
+      rotationAnimation: 
+      - time: 0
+        rotation: 0
+      - time: 0.9
+        rotation: 400
+
+- type: entityEffectAnimation
+  id: SkeletonBoneFly2
+  movementSpeed: 0
+  duration: 3
+  events:
+    0:
+    - !type:UserAnimation
+      offsetAnimation:
+      - time: 0
+        offset: 0, 0.1
+      - time: 0.4
+        offset: -0.55, 0.45
+        easing: QuadOut
+      - time: 0.95
+        offset: -1.0, 0.0
+        easing: QuadIn
+      rotationAnimation:
+      - time: 0
+        rotation: 0
+      - time: 0.95
+        rotation: -460
+
+- type: entityEffectAnimation
+  id: SkeletonBoneFly3
+  movementSpeed: 0
+  duration: 3
+  events:
+    0:
+    - !type:UserAnimation
+      offsetAnimation:
+      - time: 0
+        offset: 0, 0.1
+      - time: 0.3
+        offset: 0.25, 0.35
+        easing: QuadOut
+      - time: 0.8
+        offset: 0.5, 0.0
+        easing: QuadIn
+      rotationAnimation:
+      - time: 0
+        rotation: 0
+      - time: 0.8
+        rotation: 300
+
+- type: entityEffectAnimation
+  id: SkeletonBoneFly4
+  movementSpeed: 0
+  duration: 3
+  events:
+    0:
+    - !type:UserAnimation
+      offsetAnimation:
+      - time: 0
+        offset: 0, 0.1
+      - time: 0.33
+        offset: -0.35, 0.4
+        easing: QuadOut
+      - time: 0.85
+        offset: -0.7, -0.05
+        easing: QuadIn
+      rotationAnimation:
+      - time: 0
+        rotation: 0
+      - time: 0.85
+        rotation: -330

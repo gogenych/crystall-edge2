@@ -2,7 +2,7 @@
   id: SellFoodZellasianBreakfast
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -14,7 +14,7 @@
   id: SellFoodCornPepperMeat
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -26,7 +26,7 @@
   id: SellFoodStuffedPotato
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -38,7 +38,7 @@
   id: SellFoodPorkRoulade
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -50,7 +50,7 @@
   id: SellFoodStuffedBellPepper
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -62,7 +62,7 @@
   id: SellFoodHamInCheese
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -74,7 +74,7 @@
   id: SellFoodMeatCheeseSoup
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -86,7 +86,7 @@
   id: SellFoodMeatSaladSoup
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -98,7 +98,7 @@
   id: SellFoodMonsterBrew
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -110,7 +110,7 @@
   id: SellFoodPorridgeApple
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -122,7 +122,7 @@
   id: SellFoodPorridgeMeat
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -134,7 +134,7 @@
   id: SellFoodPorridgePumpkin
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -146,7 +146,7 @@
   id: SellFoodVegCarrotSoup
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -158,7 +158,7 @@
   id: SellFoodVegSoup
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -170,7 +170,7 @@
   id: SellFoodCornPorridge
   list: General
   category: TradeOrders
-  chance: 0.5
+  chance: 0.25
   stock: 1, 3
   cost:
   - !type:FoodResource
@@ -193,8 +193,8 @@
   id: SellCoal
   list: General
   category: TradeOrders
-  chance: 0.5
-  stock: 3, 10
+  chance: 0.75
+  stock: 10, 20
   cost:
   - !type:StackResource
     stack: CECoal
@@ -204,8 +204,8 @@
   id: SellDiamond
   list: General
   category: TradeOrders
-  chance: 0.5
-  stock: 1, 2
+  chance: 0.75
+  stock: 1, 3
   cost:
   - !type:StackResource
     stack: CEDiamond
@@ -245,104 +245,28 @@
     count: 1
 
 - type: tradeOffer
+  id: SellSkeletonSkull
+  list: General
+  category: TradeOrders
+  chance: 0.4
+  stock: 1, 3
+  cost:
+  - !type:ProtoIdResource
+    protoId: CESkeletonSkull
+    count: 1
+  bonus: 20
+
+- type: tradeOffer
   id: SellStoneHeart
   list: General
   category: TradeOrders
   chance: 0.5
-  stock: 1, 2
+  stock: 3, 5
   cost:
   - !type:ProtoIdResource
     protoId: CEStoneHeart
     count: 1
   bonus: 5
-
-- type: tradeOffer
-  id: SellCabbage
-  list: General
-  category: TradeOrders
-  chance: 0.5
-  stock: 1, 10
-  cost:
-  - !type:ProtoIdResource
-    protoId: CEFoodCabbage
-    count: 1
-
-- type: tradeOffer
-  id: SellPumpkin
-  list: General
-  category: TradeOrders
-  chance: 0.5
-  stock: 1, 10
-  cost:
-  - !type:ProtoIdResource
-    protoId: CEFoodPumpkin
-    count: 1
-
-- type: tradeOffer
-  id: SellWatermelon
-  list: General
-  category: TradeOrders
-  chance: 0.5
-  stock: 1, 10
-  cost:
-  - !type:ProtoIdResource
-    protoId: CEFoodWatermelon
-    count: 1
-
-- type: tradeOffer
-  id: SellCucumber
-  list: General
-  category: TradeOrders
-  chance: 0.5
-  stock: 1, 10
-  cost:
-  - !type:ProtoIdResource
-    protoId: CEFoodCucumber
-    count: 1
-
-- type: tradeOffer
-  id: SellTomatoes
-  list: General
-  category: TradeOrders
-  chance: 0.5
-  stock: 1, 10
-  cost:
-  - !type:ProtoIdResource
-    protoId: CEFoodTomatoes
-    count: 1
-
-- type: tradeOffer
-  id: SellPepper
-  list: General
-  category: TradeOrders
-  chance: 0.5
-  stock: 1, 10
-  cost:
-  - !type:ProtoIdResource
-    protoId: CEFoodPepper
-    count: 1
-
-- type: tradeOffer
-  id: SellCorn
-  list: General
-  category: TradeOrders
-  chance: 0.5
-  stock: 1, 10
-  cost:
-  - !type:ProtoIdResource
-    protoId: CEFoodCorn
-    count: 1
-
-- type: tradeOffer
-  id: SellCarrot
-  list: General
-  category: TradeOrders
-  chance: 0.5
-  stock: 1, 10
-  cost:
-  - !type:ProtoIdResource
-    protoId: CEFoodCarrot
-    count: 1
 
 - type: tradeOffer
   id: SellAgaric
@@ -354,17 +278,7 @@
   - !type:ProtoIdResource
     protoId: CEFoodAgaric
     count: 1
-
-- type: tradeOffer
-  id: SellChanterelle
-  list: General
-  category: TradeOrders
-  chance: 0.5
-  stock: 1, 10
-  cost:
-  - !type:ProtoIdResource
-    protoId: CEFoodChanterelle
-    count: 1
+  bonus: 2
 
 - type: tradeOffer
   id: SellIronSheet
@@ -436,9 +350,10 @@
   id: SellFlemLeg
   list: General
   category: TradeOrders
-  chance: 0.3
+  chance: 0.6
   stock: 5, 10
   cost:
   - !type:ProtoIdResource
     protoId: CEFoodMeatFlemLeg
     count: 1
+  bonus: 5

@@ -34,11 +34,6 @@
   text: ce-trace-mark-feathers
 
 - type: traceMark
-  id: RaceSkeleton
-  category: Race
-  text: ce-trace-mark-skeleton
-
-- type: traceMark
   id: FeetBoot
   category: Feet
   text: ce-trace-mark-boot

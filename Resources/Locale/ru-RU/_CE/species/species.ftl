@@ -19,8 +19,6 @@ ce-species-desc-silva = Разумные растения. Сильвы спос
 ce-species-name-carcat = Каркат
 ce-species-desc-carcat = Природные хищники, с бесшумным шагом и ночным зрением. Он выше тебя, имеет мощные лапы с когтями, и Тяукает (вместо мяуканья).
 
-ce-species-name-skeleton = Скелет
-ce-species-desc-skeleton = Sppoky Scary Skeletons.
 
 ce-species-name-carrin = Каррин
 ce-species-desc-carrin = Гуманодиные птицы. С трудом, но все еще способны летать. КАР!

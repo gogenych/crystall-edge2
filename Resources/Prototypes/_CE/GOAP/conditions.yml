@@ -11,6 +11,13 @@
 - type: GOAPCondition
   id: HasEnemy
 
+# Weapon seeker
+- type: GOAPCondition
+  id: HasWeapon
+
+- type: GOAPCondition
+  id: EnemyArmed
+
 # Exploring
 - type: GOAPCondition
   id: Exploring

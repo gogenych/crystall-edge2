@@ -40,6 +40,7 @@
           - OreSpiderGold
           - Myconid
           - MyconidLumishroom
+          - Skeleton
         - type: CEStationLootDistribution
         - type: CEStationWeather
           nodes:
@@ -129,6 +130,7 @@
   - DiamondVein
   - DecayedWoodenWalls
   - Boneyard
+  - BoneRemains
   - GoldVein
   - CaveEntrances
   - MushroomGrove

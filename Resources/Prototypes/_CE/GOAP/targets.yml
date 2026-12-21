@@ -27,3 +27,6 @@
 
 - type: GOAPTarget
   id: BusyCounter
+
+- type: GOAPTarget
+  id: Weapon

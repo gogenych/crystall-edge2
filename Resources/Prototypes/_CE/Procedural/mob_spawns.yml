@@ -1,12 +1,9 @@
-# Mobs the spawn director brings around players outside the city; a station lists the ones it uses.
-
 - type: mobSpawn
   id: ShadowEater
   entity: CEMobShadowEater
   weight: 0.5
   maxPack: 5
 
-# Walking mushrooms: only on mycelium. Never aware of players: knowing one would mean fighting it.
 - type: mobSpawn
   id: Myconid
   entity: CEMobMyconid
@@ -32,7 +29,6 @@
     - CEMycelium
     - CEMyceliumLight
 
-# Fish on legs: only in water.
 - type: mobSpawn
   id: Flem
   entity: CEMobFlem
@@ -45,7 +41,6 @@
     - CEWaterFloorEntity
     - FloorWaterEntity
 
-# Chromium slimes: only in water, like the flems. Never aware of players, they are found by chance.
 - type: mobSpawn
   id: ChromiumSlime
   entity: CEMobSlimeChromium
@@ -66,7 +61,6 @@
   cost: 2
   maxPack: 1
 
-# Living stone: only on bare ground under a roof, mostly the caves.
 - type: mobSpawn
   id: OreCreatureBase
   abstract: true
@@ -103,3 +97,13 @@
   id: OreSpiderGold
   parent: OreSpiderBase
   entity: CEMobOreSpiderGold
+
+- type: mobSpawn
+  id: Skeleton
+  entity: CEMobSkeletonWarrior
+  weight: 0.3
+  cost: 1.5
+  maxPack: 2
+  awareChance: 0.7
+  conditions:
+  - !type:IsNight

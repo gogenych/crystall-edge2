@@ -193,6 +193,14 @@
     - !type:LandMask
     - !type:EmptyMask
 
+- type: environsModifier
+  id: BoneRemains
+  steps:
+  - !type:Scatter
+    entity: CEBaseBoneRemains
+    per: 600
+    perStdDev: 100
+
 # Walls of wooden buildings worn into frames.
 - type: environsModifier
   id: DecayedWoodenWalls

@@ -21,6 +21,13 @@ public sealed partial class CEGOAPMeleeAttackAction : CEGOAPActionBase<CEGOAPMel
     public CEUseType UseType = CEUseType.Primary;
 
     /// <summary>
+    /// Chance of each swing using <see cref="CEUseType.Secondary"/> instead of <see cref="UseType"/>.
+    /// A held weapon without secondary animations falls back to the body's own, e.g. a kick.
+    /// </summary>
+    [DataField]
+    public float SecondaryChance;
+
+    /// <summary>
     /// Random angle spread for attacks in degrees.
     /// </summary>
     [DataField]
@@ -89,7 +96,9 @@ public sealed partial class CEGOAPMeleeAttackActionSystem : CEGOAPActionSystem<C
         angle += Angle.FromDegrees(
             _random.NextFloat(-args.Action.AngleVariation, args.Action.AngleVariation));
 
-        if (!_weapon.TryUse(ent, weapon.Value, args.Action.UseType, angle))
+        var useType = _random.Prob(args.Action.SecondaryChance) ? CEUseType.Secondary : args.Action.UseType;
+        if (!_weapon.TryUse(ent, weapon.Value, useType, angle) &&
+            (useType == args.Action.UseType || !_weapon.TryUse(ent, weapon.Value, args.Action.UseType, angle)))
         {
             args.Status = CEGOAPActionStatus.Failed;
             return;

@@ -19,8 +19,6 @@ ce-species-desc-silva = Sentient plants. Silvas can grow plants and mushrooms on
 ce-species-name-carcat = Carcat
 ce-species-desc-carcat = Natural predators with a silent step and night vision. Taller than you, with powerful clawed paws, and it goes "teow" instead of meow.
 
-ce-species-name-skeleton = Skeleton
-ce-species-desc-skeleton = Spooky Scary Skeletons.
 
 ce-species-name-carrin = Carrin
 ce-species-desc-carrin = Humanoid birds. With difficulty, but still able to fly. CAW!

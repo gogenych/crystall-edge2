@@ -42,6 +42,7 @@
           - Flem
           - ChromiumSlime
           - ChromiumSlimeBig
+          - Skeleton
         - type: CEStationLootDistribution
         - type: CEStationWeather
           nodes:
@@ -283,6 +284,7 @@
   - DiamondVein
   - DecayedWoodenWalls
   - Boneyard
+  - BoneRemains
   - GoldVein
   - CaveEntrances
   - MushroomGrove

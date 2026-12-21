@@ -1,0 +1,46 @@
+- type: entity
+  id: CECinematicCamera
+  name: cinematic camera
+  categories: [ ForkFiltered ]
+  save: false
+  components:
+  - type: Marker # sprite is hidden by the markers command
+  - type: CECinematicCamera
+  - type: Sprite
+    drawdepth: Overdoors
+    noRot: true
+    sprite: Markers/cross.rsi
+    state: blue
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    noRot: true
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 6
+    baseWalkSpeed: 3
+    baseAcceleration: 2 # low acceleration and friction give smooth start and stop
+    baseFriction: 1
+    frictionNoInput: 1
+  - type: MovementIgnoreGravity
+  - type: Physics
+    bodyType: KinematicController
+    bodyStatus: InAir
+  - type: CanMoveInAir
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 15
+        layer:
+        - GhostImpassable
+  - type: CEZPhysics
+    autoStep: false
+    velocityGravity: false
+  - type: CEZLevelGhostMover
+  - type: Input
+    context: "ghost"
+  - type: ContentEye
+    maxZoom: 1.44,1.44
+  - type: Eye

@@ -427,6 +427,10 @@ public sealed partial class ChatUIController : UIController
         UpdateChannelPermissions();
     }
 
+    // CrystallEdge: the cinematic camera keeps this layer visible while hiding the rest of the HUD
+    public Control SpeechBubbleRoot => _speechBubbleRoot;
+    // CrystallEdge end
+
     public void SetSpeechBubbleRoot(LayoutContainer root)
     {
         _speechBubbleRoot.Orphan();

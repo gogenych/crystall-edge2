@@ -5,7 +5,6 @@ ce-trace-mark-infernal = There is lingering warmth and a smell of sulfur.
 ce-trace-mark-silva = You notice scraps of leaves and spores.
 ce-trace-mark-fur = You notice tufts of fur.
 ce-trace-mark-feathers = You notice small feathers.
-ce-trace-mark-skeleton = You notice bone dust.
 ce-trace-mark-boot = You make out the print of a boot.
 ce-trace-mark-shoe = You make out the print of a shoe.
 ce-trace-mark-sandal = You make out the print of a sandal.

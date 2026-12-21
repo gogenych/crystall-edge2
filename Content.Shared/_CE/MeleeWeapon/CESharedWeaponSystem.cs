@@ -11,6 +11,7 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory.VirtualItem;
+using Content.Shared.Item;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
@@ -385,6 +386,32 @@ public abstract partial class CESharedWeaponSystem : EntitySystem
         {
             used = (entity, melee);
             return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Whether the entity is an item that can be swung: it has animations for the primary button.
+    /// Bodies of mobs are not items, so they never count.
+    /// </summary>
+    public bool IsMeleeWeapon(EntityUid uid)
+    {
+        return HasComp<ItemComponent>(uid)
+               && TryComp<CEWeaponComponent>(uid, out var weapon)
+               && weapon.Animations.TryGetValue(CEUseType.Primary, out var animations)
+               && animations.Count > 0;
+    }
+
+    /// <summary>
+    /// Whether any hand of the entity holds a <see cref="IsMeleeWeapon">melee weapon</see>.
+    /// </summary>
+    public bool IsHoldingMeleeWeapon(EntityUid uid)
+    {
+        foreach (var held in _hands.EnumerateHeld(uid))
+        {
+            if (IsMeleeWeapon(held))
+                return true;
         }
 
         return false;

@@ -5,7 +5,6 @@ ce-trace-mark-infernal = Ощущается остаточное тепло и �
 ce-trace-mark-silva = Вы замечаете обрывки листьев и споры.
 ce-trace-mark-fur = Вы замечаете клочки шерсти.
 ce-trace-mark-feathers = Вы замечаете мелкие перья.
-ce-trace-mark-skeleton = Вы замечаете костяную крошку.
 ce-trace-mark-boot = Вы различаете отпечаток сапога.
 ce-trace-mark-shoe = Вы различаете отпечаток башмака.
 ce-trace-mark-sandal = Вы различаете отпечаток сандалии.
