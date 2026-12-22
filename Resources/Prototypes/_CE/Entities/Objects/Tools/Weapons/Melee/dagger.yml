@@ -21,6 +21,19 @@
       types:
         Slash: 4
         Piercing: 8
+  - type: Tag
+    tags:
+    - CESharp # the list replaces CEBaseWeaponSharp's tags instead of merging
+    - CEWeaponDagger
+  - type: CEDualWield
+    animationSets:
+    - tag: CEWeaponDagger
+      useType: Secondary
+      animations:
+      - anim: DaggerAttackDualWield1
+      - anim: DaggerAttackDualWield2
+      - anim: DaggerAttackDualWield3
+        speed: 0.9
   - type: CEWeapon
     range: 0.4
     hitSound:
@@ -31,23 +44,26 @@
         damage:
           types:
             Slash: 2
-            Piercing: 3
+            Piercing: 4
       OnHeavyHit:
       - !type:Damage
         damage:
           types:
-            Slash: 2
-            Piercing: 3
+            Slash: 3
+            Piercing: 7
     animations:
       Primary:
       - anim: DaggerAttackLight1
+        speed: 1.6
       - anim: DaggerAttackLight2
+        speed: 1.6
       Secondary:
       - anim: DaggerAttackHeavy
+        speed: 1.6
   - type: CEWeaponStaminaCost
     costs:
-      Primary: 5
-      Secondary: 10
+      Primary: 3
+      Secondary: 6
   - type: CERotationForAnimation
     rotation: -90
   - type: Clothing

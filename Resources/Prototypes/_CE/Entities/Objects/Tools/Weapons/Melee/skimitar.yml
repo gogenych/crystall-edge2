@@ -22,12 +22,12 @@
       - !type:Damage
         damage:
           types:
-            Slash: 8
+            Slash: 7
       OnHeavyHit:
       - !type:Damage
         damage:
           types:
-            Slash: 12
+            Slash: 14
     animations:
       Primary:
       - anim: SkimitarAttackLight1

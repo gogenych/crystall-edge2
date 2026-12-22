@@ -1,6 +1,4 @@
 using System.Numerics;
-using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Systems;
 using Content.Shared.Projectiles;
 using Content.Shared.Throwing;
 using Robust.Shared.Prototypes;
@@ -31,7 +29,6 @@ public sealed partial class ThrowFrom : CEEntityEffectBase<ThrowFrom>
 public sealed partial class CEThrowFromEffectSystem : CEEntityEffectSystem<ThrowFrom>
 {
     [Dependency] private ThrowingSystem _throwing = default!;
-    [Dependency] private MovementModStatusSystem _movementMod = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedProjectileSystem _projectile = default!;
 
@@ -50,17 +47,10 @@ public sealed partial class CEThrowFromEffectSystem : CEEntityEffectSystem<Throw
         if (TryComp<EmbeddableProjectileComponent>(targetEntity, out var embeddable))
             _projectile.EmbedDetach(targetEntity, embeddable);
 
-        var distance = args.Effect.Distance * args.Args.Power;
-        var speed = args.Effect.ThrowPower * args.Args.Power;
-
-        // Movement friction is removed for the flight time, as in Dash: otherwise it eats a mob's throw almost at once
-        if (speed > 0f && HasComp<MovementSpeedModifierComponent>(targetEntity))
-            _movementMod.TryAddFrictionModDuration(targetEntity, TimeSpan.FromSeconds(MathF.Abs(distance) / speed), 0f);
-
         _throwing.TryThrow(
             targetEntity,
-            Vector2.Normalize(dir) * distance,
-            speed,
+            Vector2.Normalize(dir) * (args.Effect.Distance * args.Args.Power),
+            args.Effect.ThrowPower * args.Args.Power,
             doSpin: true);
     }
 }

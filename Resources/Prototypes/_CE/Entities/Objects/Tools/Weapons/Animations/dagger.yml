@@ -1,7 +1,7 @@
 #MARK: Light 1
 - type: entityEffectAnimation
   id: DaggerAttackLight1
-  movementSpeed: 0.3
+  movementSpeed: 0.5
   duration: 0.4
   events:
     0:
@@ -53,7 +53,7 @@
 #MARK: Light 2
 - type: entityEffectAnimation
   id: DaggerAttackLight2
-  movementSpeed: 0.3
+  movementSpeed: 0.5
   duration: 0.4
   events:
     0:

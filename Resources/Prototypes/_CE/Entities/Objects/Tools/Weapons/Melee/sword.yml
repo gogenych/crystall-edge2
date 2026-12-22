@@ -27,16 +27,14 @@
       - !type:Damage
         damage:
           types:
-            Slash: 10
+            Slash: 12
     animations:
       Primary:
       - anim: SwordAttackLight1
       - anim: SwordAttackLight2
       Secondary:
       - anim: SwordAttackHeavy1
-        speed: 1.2
       - anim: SwordAttackHeavy2
-        speed: 1.2
   - type: CEDualWield
     animationSets:
     - tag: CEWeaponSword
@@ -48,7 +46,7 @@
   - type: CEWeaponStaminaCost
     costs:
       Primary: 5
-      Secondary: 5
+      Secondary: 8
   - type: CERotationForAnimation
     rotation: -90
   - type: Clothing

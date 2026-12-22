@@ -18,31 +18,35 @@
       - !type:Damage
         damage:
           types:
-            Slash: 18
+            Slash: 24
       OnHeavyHit:
       - !type:Damage
         damage:
           types:
-            Slash: 24
+            Slash: 18
     animations:
       Primary:
       - anim: WarAxeAttackLight
-        speed: 0.6
+        speed: 0.75
       - anim: WarAxeAttackLight2
-        speed: 0.6
+        speed: 0.75
       Secondary:
       - anim: WarAxeAttackHeavy1
-        speed: 0.6
+        speed: 0.8
       - anim: WarAxeAttackHeavy2
-        speed: 0.6
+        speed: 0.8
   - type: CEWieldedWeapon
     animations:
       Primary:
       - anim: WarAxeAttackLight
+        speed: 1.1
       - anim: WarAxeAttackLight2
+        speed: 1.1
       Secondary:
       - anim: WarAxeAttackHeavy1
+        speed: 1.2
       - anim: WarAxeAttackHeavy2
+        speed: 1.2
   - type: CEWeaponStaminaCost
     costs:
       Primary: 10

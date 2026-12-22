@@ -1,0 +1,343 @@
+#MARK: Dual 1 - cross slash
+- type: entityEffectAnimation
+  id: DaggerAttackDualWield1
+  movementSpeed: 0.7
+  duration: 0.5
+  events:
+    0:
+    - !type:PlaySound
+      sound:
+        path: /Audio/_CE/Effects/Weapon/slash_sword1.ogg
+    - !type:UsedEntityAnimation
+      offsetAnimation:
+      - time: 0
+        offset: -0.7, -0.2
+        easing: QuadIn
+      - time: 0.06
+        offset: -0.4, -0.7
+      - time: 0.14
+        offset: 0, -0.85
+      - time: 0.24
+        offset: 0.6, -0.45
+      - time: 0.34
+        offset: 0.75, -0.1
+        easing: QuadOut
+
+      rotationAnimation:
+      - time: 0
+        rotation: -80
+        easing: QuadIn
+      - time: 0.14
+        rotation: 0
+      - time: 0.34
+        rotation: 80
+
+      colorAnimation:
+      - time: 0.26
+        color: "#ffffff"
+        easing: QuadOut
+      - time: 0.34
+        color: "#ffffff00"  # Fade out
+
+      scaleAnimation:
+      - time: 0.0
+        scale: 1, -1
+    0.06:
+    - !type:OffHandEntityAnimation
+      offsetAnimation:
+      - time: 0
+        offset: 0.7, -0.2
+        easing: QuadIn
+      - time: 0.06
+        offset: 0.4, -0.7
+      - time: 0.14
+        offset: 0, -0.85
+      - time: 0.24
+        offset: -0.6, -0.45
+      - time: 0.34
+        offset: -0.75, -0.1
+        easing: QuadOut
+
+      rotationAnimation:
+      - time: 0
+        rotation: 80
+        easing: QuadIn
+      - time: 0.14
+        rotation: 0
+      - time: 0.34
+        rotation: -80
+
+      colorAnimation:
+      - time: 0.26
+        color: "#ffffff"
+        easing: QuadOut
+      - time: 0.34
+        color: "#ffffff00"  # Fade out
+
+      scaleAnimation:
+      - time: 0.0
+        scale: 1, 1
+    0.14:
+    - !type:WeaponEffectSlot
+      slot: OnSwing
+    - !type:WeaponArcAttack
+      arcWidth: 100
+      effects:
+      - !type:WeaponEffectSlot
+        slot: OnHit
+    0.2:
+    - !type:OffHandWeaponEffectSlot
+      slot: OnSwing
+    - !type:WeaponArcAttack
+      arcWidth: 100
+      useOffHand: true
+      effects:
+      - !type:WeaponEffectSlot
+        slot: OnHit
+
+#MARK: Dual 2 - mirrored cross slash
+- type: entityEffectAnimation
+  id: DaggerAttackDualWield2
+  movementSpeed: 0.7
+  duration: 0.5
+  events:
+    0:
+    - !type:PlaySound
+      sound:
+        path: /Audio/_CE/Effects/Weapon/slash_sword3.ogg
+    - !type:UsedEntityAnimation
+      offsetAnimation:
+      - time: 0
+        offset: 0.7, -0.2
+        easing: QuadIn
+      - time: 0.06
+        offset: 0.4, -0.7
+      - time: 0.14
+        offset: 0, -0.85
+      - time: 0.24
+        offset: -0.6, -0.45
+      - time: 0.34
+        offset: -0.75, -0.1
+        easing: QuadOut
+
+      rotationAnimation:
+      - time: 0
+        rotation: 80
+        easing: QuadIn
+      - time: 0.14
+        rotation: 0
+      - time: 0.34
+        rotation: -80
+
+      colorAnimation:
+      - time: 0.26
+        color: "#ffffff"
+        easing: QuadOut
+      - time: 0.34
+        color: "#ffffff00"  # Fade out
+
+      scaleAnimation:
+      - time: 0.0
+        scale: 1, 1
+    0.06:
+    - !type:OffHandEntityAnimation
+      offsetAnimation:
+      - time: 0
+        offset: -0.7, -0.2
+        easing: QuadIn
+      - time: 0.06
+        offset: -0.4, -0.7
+      - time: 0.14
+        offset: 0, -0.85
+      - time: 0.24
+        offset: 0.6, -0.45
+      - time: 0.34
+        offset: 0.75, -0.1
+        easing: QuadOut
+
+      rotationAnimation:
+      - time: 0
+        rotation: -80
+        easing: QuadIn
+      - time: 0.14
+        rotation: 0
+      - time: 0.34
+        rotation: 80
+
+      colorAnimation:
+      - time: 0.26
+        color: "#ffffff"
+        easing: QuadOut
+      - time: 0.34
+        color: "#ffffff00"  # Fade out
+
+      scaleAnimation:
+      - time: 0.0
+        scale: 1, -1
+    0.14:
+    - !type:WeaponEffectSlot
+      slot: OnSwing
+    - !type:WeaponArcAttack
+      arcWidth: 100
+      effects:
+      - !type:WeaponEffectSlot
+        slot: OnHit
+    0.2:
+    - !type:OffHandWeaponEffectSlot
+      slot: OnSwing
+    - !type:WeaponArcAttack
+      arcWidth: 100
+      useOffHand: true
+      effects:
+      - !type:WeaponEffectSlot
+        slot: OnHit
+
+#MARK: Dual 3 - flurry
+- type: entityEffectAnimation
+  id: DaggerAttackDualWield3
+  movementSpeed: 0.4
+  duration: 0.7
+  events:
+    0:
+    - !type:PlaySound
+      sound:
+        path: /Audio/_CE/Effects/Weapon/slash_sword4.ogg
+    - !type:UsedEntityAnimation
+      offsetAnimation:
+      - time: 0
+        offset: -0.3, -0.4
+      - time: 0.05
+        offset: -0.2, -1
+        easing: QuadOut
+      - time: 0.11
+        offset: -0.3, -0.5
+        easing: QuadIn
+      - time: 0.2
+        offset: -0.4, -0.4
+      - time: 0.25
+        offset: -0.2, -1
+        easing: QuadOut
+      - time: 0.31
+        offset: -0.3, -0.5
+        easing: QuadIn
+      - time: 0.45
+        offset: -0.2, -0.9
+      - time: 0.55
+        offset: -0.2, -0.7
+        easing: QuadOut
+
+      rotationAnimation:
+      - time: 0
+        rotation: -12
+      - time: 0.05
+        rotation: 0
+      - time: 0.11
+        rotation: -12
+      - time: 0.25
+        rotation: 0
+      - time: 0.31
+        rotation: -12
+      - time: 0.55
+        rotation: -8
+
+      colorAnimation:
+      - time: 0.5
+        color: "#ffffff"
+        easing: QuadOut
+      - time: 0.65
+        color: "#ffffff00"  # Fade out
+
+      scaleAnimation:
+      - time: 0.0
+        scale: 1, -1
+    0.1:
+    - !type:OffHandEntityAnimation
+      offsetAnimation:
+      - time: 0
+        offset: 0.3, -0.4
+      - time: 0.05
+        offset: 0.2, -1
+        easing: QuadOut
+      - time: 0.11
+        offset: 0.3, -0.5
+        easing: QuadIn
+      - time: 0.2
+        offset: 0.4, -0.4
+      - time: 0.25
+        offset: 0.2, -1
+        easing: QuadOut
+      - time: 0.31
+        offset: 0.3, -0.5
+        easing: QuadIn
+      - time: 0.45
+        offset: 0.2, -0.9
+      - time: 0.55
+        offset: 0.2, -0.7
+        easing: QuadOut
+
+      rotationAnimation:
+      - time: 0
+        rotation: 12
+      - time: 0.05
+        rotation: 0
+      - time: 0.11
+        rotation: 12
+      - time: 0.25
+        rotation: 0
+      - time: 0.31
+        rotation: 12
+      - time: 0.55
+        rotation: 8
+
+      colorAnimation:
+      - time: 0.5
+        color: "#ffffff"
+        easing: QuadOut
+      - time: 0.65
+        color: "#ffffff00"  # Fade out
+
+      scaleAnimation:
+      - time: 0.0
+        scale: 1, 1
+    0.2:
+    - !type:PlaySound
+      sound:
+        path: /Audio/_CE/Effects/Weapon/slash.ogg
+    0.07:
+    - !type:WeaponEffectSlot
+      slot: OnSwing
+    - !type:WeaponArcAttack
+      arcWidth: 40
+      rangeMultiplier: 1.4
+      effects:
+      - !type:WeaponEffectSlot
+        slot: OnHit
+    0.16:
+    - !type:OffHandWeaponEffectSlot
+      slot: OnSwing
+    - !type:WeaponArcAttack
+      arcWidth: 40
+      rangeMultiplier: 1.4
+      useOffHand: true
+      effects:
+      - !type:WeaponEffectSlot
+        slot: OnHit
+    0.27:
+    - !type:WeaponEffectSlot
+      slot: OnSwing
+    - !type:WeaponArcAttack
+      arcWidth: 40
+      rangeMultiplier: 1.4
+      effects:
+      - !type:WeaponEffectSlot
+        slot: OnHit
+    0.36:
+    - !type:OffHandWeaponEffectSlot
+      slot: OnSwing
+    - !type:WeaponArcAttack
+      arcWidth: 40
+      rangeMultiplier: 1.4
+      useOffHand: true
+      effects:
+      - !type:WeaponEffectSlot
+        slot: OnHit

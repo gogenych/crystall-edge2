@@ -5,6 +5,9 @@
   id: CEWeaponSkimitar
 
 - type: Tag
+  id: CEWeaponDagger
+
+- type: Tag
   id: CEArrow
 
 - type: Tag

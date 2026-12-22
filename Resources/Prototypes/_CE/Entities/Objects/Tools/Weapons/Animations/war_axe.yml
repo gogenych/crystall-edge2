@@ -52,11 +52,11 @@
       offset: 0, -1.5
       spawns:
       - CEDustEffect
-    0.8:
+    0.7:
     - !type:WeaponEffectSlot
       slot: OnSwing
     - !type:WeaponArcAttack
-      arcWidth: 40
+      arcWidth: 25
       effects:
       - !type:WeaponEffectSlot
         slot: OnHit
@@ -118,11 +118,11 @@
       offset: 0, -1.5
       spawns:
       - CEDustEffect
-    0.8:
+    0.7:
     - !type:WeaponEffectSlot
       slot: OnSwing
     - !type:WeaponArcAttack
-      arcWidth: 40
+      arcWidth: 25
       effects:
       - !type:WeaponEffectSlot
         slot: OnHit
@@ -154,8 +154,10 @@
         rotation: -140
         easing: QuadIn
       - time: 0.4
-        rotation: 180
+        rotation: -180
         easing: QuadOut
+      - time: 0.5
+        rotation: -90
       - time: 0.6
         rotation: 0
       - time: 0.8
@@ -176,7 +178,7 @@
     - !type:WeaponEffectSlot
       slot: OnSwing
     - !type:WeaponArcAttack
-      arcWidth: 90
+      arcWidth: 110
       effects:
       - !type:WeaponEffectSlot
         slot: OnHeavyHit
@@ -208,8 +210,10 @@
         rotation: 140
         easing: QuadIn
       - time: 0.4
-        rotation: -180
+        rotation: 180
         easing: QuadOut
+      - time: 0.5
+        rotation: 90
       - time: 0.6
         rotation: 0
       - time: 0.8
@@ -230,7 +234,7 @@
     - !type:WeaponEffectSlot
       slot: OnSwing
     - !type:WeaponArcAttack
-      arcWidth: 90
+      arcWidth: 110
       effects:
       - !type:WeaponEffectSlot
         slot: OnHeavyHit

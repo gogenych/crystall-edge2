@@ -18,7 +18,7 @@
       - !type:Damage
         damage:
           types:
-            Blunt: 8
+            Blunt: 10
       - !type:ThrowFrom
         throwPower: 10
         distance: 1
@@ -26,11 +26,13 @@
       - !type:Damage
         damage:
           types:
-            Blunt: 14
+            Blunt: 16
     animations:
       Primary:
-      - anim: WarAxeAttackLight
-      - anim: WarAxeAttackLight2
+      - anim: SwordAttackLight1
+        speed: 0.8
+      - anim: SwordAttackLight2
+        speed: 0.8
       Secondary:
       - anim: SwordAttackHeavy1
         speed: 0.7

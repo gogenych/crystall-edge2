@@ -18,28 +18,30 @@
       - !type:Damage
         damage:
           types:
-            Slash: 18
+            Slash: 30
       OnHeavyHit:
       - !type:Damage
         damage:
           types:
-            Slash: 22
+            Piercing: 26
     animations:
       Primary:
-      - anim: WarAxeAttackLight
-        speed: 0.6
-      - anim: WarAxeAttackLight2
-        speed: 0.6
+      - anim: TwoHandedSwordAttackLight1
+        speed: 0.5
+      - anim: TwoHandedSwordAttackLight2
+        speed: 0.5
       Secondary:
       - anim: SpearAttackHeavy
-        speed: 0.6
+        speed: 0.75
       - anim: SpearAttackHeavy2
-        speed: 0.6
+        speed: 0.75
   - type: CEWieldedWeapon
     animations:
       Primary:
-      - anim: WarAxeAttackLight
-      - anim: WarAxeAttackLight2
+      - anim: TwoHandedSwordAttackLight1
+        speed: 0.65
+      - anim: TwoHandedSwordAttackLight2
+        speed: 0.65
       Secondary:
       - anim: SpearAttackHeavy
       - anim: SpearAttackHeavy2

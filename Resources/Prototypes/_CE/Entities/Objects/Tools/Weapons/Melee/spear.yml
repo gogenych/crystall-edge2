@@ -17,21 +17,21 @@
       - !type:Damage
         damage:
           types:
-            Piercing: 10
+            Piercing: 12
       OnHeavyHit:
       - !type:Damage
         damage:
           types:
-            Piercing: 22
+            Piercing: 24
     animations:
       Primary:
       - anim: SpearAttackLight
-        speed: 0.6
+        speed: 0.7
       Secondary:
       - anim: SpearAttackHeavy
-        speed: 0.6
+        speed: 0.75
       - anim: SpearAttackHeavy2
-        speed: 0.6
+        speed: 0.75
   - type: CEWieldedWeapon
     animations:
       Primary:

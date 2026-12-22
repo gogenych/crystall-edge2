@@ -1,0 +1,128 @@
+#MARK: Light 1
+# Heavy wide sweep: slow windup, fast sweep, impact with dust and a short lunge.
+- type: entityEffectAnimation
+  id: TwoHandedSwordAttackLight1
+  movementSpeed: 0.4
+  duration: 0.8
+  events:
+    0:
+    - !type:UsedEntityAnimation
+      offsetAnimation:
+      - time: 0.0
+        offset: -0.5, 0.2
+        easing: QuadOut
+      - time: 0.3
+        offset: -1.2, 0.4
+        easing: QuadIn
+      - time: 0.38
+        offset: 0, -1.2
+      - time: 0.5
+        offset: 1.2, -0.3
+        easing: QuadOut
+      - time: 0.7
+        offset: 1, -0.1
+
+      rotationAnimation:
+      - time: 0.0
+        rotation: -60
+        easing: QuadOut
+      - time: 0.3
+        rotation: -140
+        easing: QuadIn
+      - time: 0.38
+        rotation: 0
+      - time: 0.5
+        rotation: 140
+        easing: QuadOut
+      - time: 0.8
+        rotation: 130
+
+      colorAnimation:
+      - time: 0.55
+        color: "#ffffff"
+        easing: QuadOut
+      - time: 0.75
+        color: "#ffffff00"  # Fade out
+
+      scaleAnimation:
+      - time: 0.0
+        scale: 1, -1
+    0.3:
+    - !type:PlaySound
+      sound:
+        path: /Audio/_CE/Effects/Weapon/slash_sword2.ogg
+    0.38:
+    - !type:WeaponEffectSlot
+      slot: OnSwing
+    - !type:PlaySound
+      sound:
+        path: /Audio/_CE/Effects/Weapon/impact_sword1.ogg
+    - !type:WeaponArcAttack
+      arcWidth: 170
+      effects:
+      - !type:WeaponEffectSlot
+        slot: OnHit
+
+#MARK: Light 2
+- type: entityEffectAnimation
+  id: TwoHandedSwordAttackLight2
+  movementSpeed: 0.4
+  duration: 0.8
+  events:
+    0:
+    - !type:UsedEntityAnimation
+      offsetAnimation:
+      - time: 0.0
+        offset: 0.5, 0.2
+        easing: QuadOut
+      - time: 0.3
+        offset: 1.2, 0.4
+        easing: QuadIn
+      - time: 0.38
+        offset: 0, -1.2
+      - time: 0.5
+        offset: -1.2, -0.3
+        easing: QuadOut
+      - time: 0.7
+        offset: -1, -0.1
+
+      rotationAnimation:
+      - time: 0.0
+        rotation: 60
+        easing: QuadOut
+      - time: 0.3
+        rotation: 140
+        easing: QuadIn
+      - time: 0.38
+        rotation: 0
+      - time: 0.5
+        rotation: -140
+        easing: QuadOut
+      - time: 0.8
+        rotation: -130
+
+      colorAnimation:
+      - time: 0.55
+        color: "#ffffff"
+        easing: QuadOut
+      - time: 0.75
+        color: "#ffffff00"  # Fade out
+
+      scaleAnimation:
+      - time: 0.0
+        scale: 1, 1
+    0.3:
+    - !type:PlaySound
+      sound:
+        path: /Audio/_CE/Effects/Weapon/slash_sword2.ogg
+    0.38:
+    - !type:WeaponEffectSlot
+      slot: OnSwing
+    - !type:PlaySound
+      sound:
+        path: /Audio/_CE/Effects/Weapon/impact_sword1.ogg
+    - !type:WeaponArcAttack
+      arcWidth: 170
+      effects:
+      - !type:WeaponEffectSlot
+        slot: OnHit
