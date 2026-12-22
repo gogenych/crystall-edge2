@@ -12,6 +12,8 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Gravity;
 using Content.Shared.Mobs;
+using Content.Shared.Popups;
+using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 using JetBrains.Annotations;
 using Robust.Shared.Analyzers;
@@ -27,6 +29,7 @@ public abstract partial class CESharedZFlightSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedGravitySystem _gravity = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     protected EntityQuery<CEZPhysicsComponent> ZPhyzQuery;
 
@@ -102,6 +105,16 @@ public abstract partial class CESharedZFlightSystem : EntitySystem
     private void OnStunned(Entity<CEZFlyerComponent> ent, ref StunnedEvent args)
     {
         DeactivateFlight((ent, ent));
+    }
+
+    [SubscribeLocalEvent]
+    private void OnStandingStartFlightAttempt(Entity<StandingStateComponent> ent, ref CEStartFlightAttemptEvent args)
+    {
+        if (ent.Comp.Standing)
+            return;
+
+        args.Cancel();
+        _popup.PopupClient(Loc.GetString("ce-flight-lying-down"), ent, ent);
     }
 
     [SubscribeLocalEvent]
