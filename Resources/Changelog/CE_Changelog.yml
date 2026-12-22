@@ -2533,3 +2533,14 @@
   id: 1198
   time: '2026-12-21T22:44:44.0000000+00:00'
   url: https://github.com/crystallpunk-14/crystall-edge/pull/664
+- author: TheShuEd
+  changes:
+  - message: Added wielded daggers attack animation.
+    type: Add
+  - message: Rebalance of all melee weapon damage, speed and attack patterns.
+    type: Tweak
+  - message: Lockpick was removed from loadout trinkets options
+    type: Remove
+  id: 1199
+  time: '2026-12-22T14:14:26.0000000+00:00'
+  url: https://github.com/crystallpunk-14/crystall-edge/pull/666
