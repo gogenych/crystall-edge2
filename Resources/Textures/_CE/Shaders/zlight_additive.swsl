@@ -1,0 +1,11 @@
+light_mode unshaded;
+blend_mode add;
+
+// Adds the light of an upper z-level into the light target of the level below.
+// The probe light target keeps arbitrary alpha, so it is dropped: alpha 1 turns the 'add'
+// blend (src * srcAlpha + dst * dstAlpha) into a plain src + dst.
+uniform highp float transmission;
+
+void fragment() {
+    COLOR = vec4(zTexture(UV).rgb * transmission, 1.0);
+}

@@ -1,0 +1,8 @@
+light_mode unshaded;
+blend_mode none;
+
+// Copies a light target verbatim. Plain alpha blending would darken it, because light targets
+// keep arbitrary alpha that is not coverage.
+void fragment() {
+    COLOR = zTexture(UV);
+}

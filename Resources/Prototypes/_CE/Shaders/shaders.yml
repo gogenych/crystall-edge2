@@ -34,6 +34,20 @@
   kind: source
   path: "/Textures/_CE/Shaders/zblur.swsl"
 
+# Adds the light of an upper z-level into the light target of the level below.
+- type: shader
+  id: CEZLightAdditive
+  kind: source
+  path: "/Textures/_CE/Shaders/zlight_additive.swsl"
+  params:
+    transmission: 1.0
+
+# Copies a level's finished light target for the level below to use on the next frame.
+- type: shader
+  id: CEZLightCopy
+  kind: source
+  path: "/Textures/_CE/Shaders/zlight_copy.swsl"
+
 - type: shader
   id: CEZFog
   kind: source

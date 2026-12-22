@@ -1,10 +1,11 @@
-﻿/*
+/*
  * This file is sublicensed under MIT License
  * https://github.com/space-wizards/space-station-14/blob/master/LICENSE.TXT
  */
 
 using System.Numerics;
 using Content.Client._CE.ZLevels.Core;
+using Content.Client._CE.ZLevels.Lighting;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared.Maps;
@@ -21,6 +22,7 @@ public sealed partial class ScalingViewport
     [Dependency] private IEyeManager _eyeManager = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private ITileDefinitionManager _tile = default!;
+    [Dependency] private IOverlayManager _overlayManager = default!;
 
     private CEClientZLevelsSystem? _zLevels;
     private SharedMapSystem? _mapSystem;
@@ -137,6 +139,10 @@ public sealed partial class ScalingViewport
             if (!TryFindEmptyTiles(checkingMap))
                 break;
         }
+
+        // Light of the upper levels has to exist before the levels below it are lit.
+        if (_overlayManager.TryGetOverlay<CEZLevelLightOverlay>(out var zLight))
+            zLight.PrepareProbes(viewport, _fallbackEye, playerXform.MapUid.Value, lowestDepth, lookUp);
 
         //From the lowest depth to the highest, render each level
         for (var depth = lowestDepth; depth <= lookUp; depth++)

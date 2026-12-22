@@ -57,6 +57,35 @@ public sealed partial class CCVars
         CEZLevelsRenderingTileVolume = CVarDef.Create("ce.zlevels.rendering.tile_volume", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
     /**
+     * Lighting
+     */
+
+    /// <summary>
+    /// Lets the finished light of upper z-levels fall through floor openings onto the levels below.
+    /// </summary>
+    public static readonly CVarDef<bool>
+        CEZLevelsLightEnabled = CVarDef.Create("ce.zlevels.light.enabled", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    /// <summary>
+    /// Multiplier for light that passes one floor opening; chained openings multiply it. 1 = the light lands below as bright as it is above.
+    /// </summary>
+    public static readonly CVarDef<float>
+        CEZLevelsLightTransmission = CVarDef.Create("ce.zlevels.light.transmission", 1f, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    /// <summary>
+    /// How many z-levels above the topmost rendered level are sampled for light.
+    /// Every level costs one extra low-resolution light probe render.
+    /// </summary>
+    public static readonly CVarDef<int>
+        CEZLevelsLightMaxLevels = CVarDef.Create("ce.zlevels.light.max_levels", 1, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    /// <summary>
+    /// Resolution of the light probe renders, in pixels per metre. The main viewport renders at 32.
+    /// </summary>
+    public static readonly CVarDef<int>
+        CEZLevelsLightProbeResolution = CVarDef.Create("ce.zlevels.light.probe_resolution", 16, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    /**
      * Audio
      */
 
